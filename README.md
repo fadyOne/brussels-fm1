@@ -25,3 +25,5 @@ The firmware source code is licensed under **GPL-3.0-only** ([LICENSE](LICENSE),
 Any redistribution or derivative work must preserve the copyright notices and attribution above and clearly mark any modifications.
 
 **Brand & Naming Notice (GPL-3.0 §7e):** The names **BRUSSELS** and **Piknik Elektronik**, along with the Piknik Elektronik logo and original Brussels character artwork, are not granted trademark permission under GPL-3.0. Forks or modified builds must use a different name and must not imply endorsement by Piknik Elektronik.
+
+https://brussels.piknikelektronik.com
