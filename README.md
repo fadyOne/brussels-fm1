@@ -2,7 +2,24 @@
 
 Custom firmware for the M-VAVE FM-1 by Piknik Elektronik.
 
-Web installer, emulator & manual: https://brussels.piknikelektronik.com
+## Start here
+
+- [Beginner manual](https://brussels.piknikelektronik.com/notice/)
+- [Emulator](https://brussels.piknikelektronik.com/emu/)
+- [Installer](https://brussels.piknikelektronik.com/webapp/installer/)
+
+<p>
+  <img src="public/notice/screens/home.png" width="240" alt="BRUSSELS home screen">
+  <img src="public/notice/screens/t2.png" width="240" alt="MANNEKEN engine with the FRITES sound">
+  <img src="public/notice/screens/seq.png" width="240" alt="BRUSSELS sequencer">
+</p>
+
+## What is inside
+
+- 159 factory sounds across 8 engines
+- 11 oriental sounds and drum kits
+- HIJAZ, BAYATI and RAST scales with quarter tones
+- 6 tracks, live loops and song mode
 
 ## Build
 
@@ -10,20 +27,13 @@ Web installer, emulator & manual: https://brussels.piknikelektronik.com
 ./build.sh
 ```
 
-Output: `build/felucca.fwsc`.
+Output: `build/brussels.fwsc`.
 
 ## Recovery
 
 Keep [M-Flasher](https://github.com/jvitkauskas/m-flasher/releases) or [FM-1-transporter](https://github.com/kurogedelic/FM-1-transporter) on hand when flashing custom firmware.
 
-## License & Brand
+## License
 
-Copyright (C) 2026 Piknik Elektronik.  
-Built on JIANT & Felucca (Hügelton Instruments).
-
-The firmware source code is licensed under **GPL-3.0-only** ([LICENSE](LICENSE), [LICENSING.md](LICENSING.md)).  
-Any redistribution or derivative work must preserve the copyright notices and attribution above and clearly mark any modifications.
-
-**Brand & Naming Notice (GPL-3.0 §7e):** The names **BRUSSELS** and **Piknik Elektronik**, along with the Piknik Elektronik logo and original Brussels character artwork, are not granted trademark permission under GPL-3.0. Forks or modified builds must use a different name and must not imply endorsement by Piknik Elektronik.
-
-https://brussels.piknikelektronik.com
+GPL-3.0-only — see [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).  
+Built on JIANT & Felucca. BRUSSELS © Piknik Elektronik.

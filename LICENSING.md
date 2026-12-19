@@ -97,6 +97,9 @@ Contributions are welcome under GPL-3.0-only.
 
 ## Trademarks
 
+"BRUSSELS", "Piknik Elektronik", the Piknik Elektronik logo and original Brussels character
+artwork are not granted trademark permission under GPL-3.0. Forks must use a different name.
+
 "Felucca" and "Hügelton Instruments" are names of Hügelton Instruments.
 
 "M-VAVE" and "FM-1" are trademarks of their respective owners. Felucca is independent

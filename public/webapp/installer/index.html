@@ -1873,7 +1873,7 @@ function showTip(code) {
   for (const s of String(steps).split("|").filter(Boolean)) { const li = document.createElement("li"); li.textContent = s; $("tiptext").appendChild(li); }
 }
 let image = null;
-const meta = {"version": "brussels-0.9.3", "product": "FM-1_1000", "pkg": "../../firmware/felucca-brussels-0.9.3.fwsc", "channel": "public", "versions": [{"version": "brussels-0.9.3", "pkg": "../../firmware/felucca-brussels-0.9.3.fwsc", "product": "FM-1_1000", "edition": "", "status": ""}]};
+const meta = {"version": "brussels-0.9.3", "product": "FM-1_1000", "pkg": "../../firmware/brussels-0.9.3.fwsc", "channel": "public", "versions": [{"version": "brussels-0.9.3", "pkg": "../../firmware/brussels-0.9.3.fwsc", "product": "FM-1_1000", "edition": "", "status": ""}]};
 const env = envOf(navigator);
 const state = { flow: "", step: "", fw: null };
 let lastError = null, lastUp = null, permission = "";

@@ -68,6 +68,8 @@ body.is-fs #fs-exit { display: block; }
 .dim .face.btn { fill: #3a3934; }
 .lit .face.btn { fill: var(--lit); }
 .lit text { fill: #1d1d1f; }
+.rec.lit .face.btn { fill: #ff453a; filter: drop-shadow(0 0 4px rgba(255, 69, 58, .7)); }
+.rec.lit text { fill: #fff; }
 .green .face.btn { fill: var(--green); }
 .green text { fill: #0d2414; }
 .face.key { fill: #0c0c0d; stroke: var(--edge); stroke-width: 1.5; }
@@ -92,6 +94,7 @@ body.is-fs #fs-exit { display: block; }
 /* the DRUM grid's beats (hal/fm1_input.h fm1_led_mid): a steady level between the glow and lit, ~15 % (DIM LO ~10 %) */
 .mid .slit { fill: #9a9a9e; }
 .dimlo .mid .slit { fill: #8a8a8e; }
+.hi .slit { fill: #c4c4c8; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .35)); }
 .held .face { stroke: var(--lit); stroke-width: 3; }
 .latched .face { stroke: #79b8ff; stroke-width: 3; }
 .start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
@@ -177,7 +180,7 @@ footer small { font-size: 11px; opacity: .8; }
 </div>
 <div id="vars" hidden></div>
 <footer class="emu-foot" style="width:100%;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font:400 11px/1.6 ui-monospace,Menlo,monospace">
-  BRUSSELS by Piknik Elektronik · <span class="version">v0.9.18</span> · GPL-3.0
+  BRUSSELS by Piknik Elektronik · <span class="version">v0.9.18 (preview)</span> · GPL-3.0
 </footer>
 </main>
 
@@ -268,6 +271,7 @@ function build(name) {
   });
   const button = ([x, y, w, h], n, sub) => {
     const g = el("g", {});
+    if (n === "REC") g.classList.add("rec");
     el("rect", { x, y, width: w, height: h, rx: 8, fill: "var(--part)", stroke: "var(--edge)", "stroke-width": 1.5, class: "face btn" }, g);
     const ink = n === "REC" ? "#ff453a" : undefined;
     if (sub) { label(g, x + w / 2, y + h / 2 - 2, n, 10.8, SANS, ink); label(g, x + w / 2, y + h / 2 + 11, sub, 9.9); }
@@ -505,7 +509,7 @@ function drawAnim(anim) {
   for (const b of buttons) b.g.querySelector(".face").style.fill = anim ? animFill("btn", anim[b.bit]) : "";
   keys.forEach((k, i) => { k.g.querySelector(".slit").style.fill = anim ? animFill("slit", anim[14 + i]) : ""; });
 }
-function drawLights([litB, litK, dimB, dimK, dimLo = 0, brB = 0, brK = 0, midK = 0], anim = null) {
+function drawLights([litB, litK, dimB, dimK, dimLo = 0, brB = 0, brK = 0, midK = 0, hiK = 0], anim = null) {
   drawAnim(anim);
   document.documentElement.classList.toggle("dimlo", !!dimLo);   // (the breath's lower peak)
   for (const b of buttons) {
@@ -520,6 +524,7 @@ function drawLights([litB, litK, dimB, dimK, dimLo = 0, brB = 0, brK = 0, midK =
     k.g.classList.toggle("dim", !!(dimK & (1 << i)));
     k.g.classList.toggle("breath", !!(brK & (1 << i)));
     k.g.classList.toggle("mid", !!(midK & (1 << i)));
+    k.g.classList.toggle("hi", !!(hiK & (1 << i)));
   });
 }
 

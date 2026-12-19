@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="light">
+<html lang="en" data-lang="en" data-theme="light" data-mode="start">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,6 +75,8 @@ body {
 
 html[data-lang="en"] [data-fr] { display: none !important; }
 html[data-lang="fr"] [data-en] { display: none !important; }
+html[data-mode="start"] .details-only { display: none !important; }
+html[data-mode="details"] .start-only { display: none !important; }
 
 /* Minimal top bar */
 .topbar {
@@ -213,6 +215,326 @@ h1 {
   color: var(--muted);
   max-width: 64ch;
   font-size: 15.5px;
+}
+.mode-tabs {
+  display: inline-flex;
+  margin-top: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mode-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.mode-tabs button + button { border-left: 1px solid var(--border); }
+.mode-tabs button.active {
+  background: var(--text);
+  color: var(--bg);
+}
+.sound-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 12px 0 8px;
+  max-width: 65ch;
+}
+.sound-picks div {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sound-picks strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.sound-picks .e4, .sound-picks .e1 {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.see-tracks {
+  display: grid;
+  grid-template-columns: 110px 240px 240px;
+  gap: 16px 18px;
+  align-items: start;
+  margin: 8px 0 16px;
+}
+.see-knob {
+  text-align: center;
+  padding-top: 72px;
+}
+.knob-disc {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-subtle);
+  position: relative;
+}
+.knob-disc::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 3px;
+  height: 22px;
+  margin-left: -1.5px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.knob-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.see-cap {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lcd { margin: 0; }
+.lcd img.full {
+  display: block;
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #fff;
+}
+.lcd figcaption {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--text);
+}
+.track-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.track-strip span {
+  display: block;
+  text-align: center;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.track-strip span.on {
+  border-color: var(--text);
+  color: var(--text);
+}
+.track-strip b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.save-keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 8px 0 14px;
+}
+.save-keys span {
+  min-height: 52px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 2px;
+  color: var(--dim);
+}
+.save-keys span.hot {
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--text);
+}
+.see-name {
+  display: grid;
+  grid-template-columns: 110px 240px minmax(0, 1fr);
+  gap: 16px 18px;
+  align-items: start;
+  margin: 8px 0 16px;
+}
+.lcd-mark {
+  position: relative;
+  display: inline-block;
+  width: 240px;
+  max-width: 100%;
+}
+.lcd-mark img.full { width: 100%; height: auto; }
+.lcd-mark::after {
+  content: "";
+  position: absolute;
+  right: 1.5%;
+  bottom: 1.2%;
+  width: 48%;
+  height: 8%;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.eng-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+.eng-map span {
+  display: block;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.eng-map b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.eng-map span.e1, .name-list.e1 span, .tree .e1, .sound-picks .e1 { background: #f8e6e8; border-color: #e0b4ba; }
+.eng-map span.e2, .name-list.e2 span, .tree .e2 { background: #e7f3ea; border-color: #b7d4be; }
+.eng-map span.e3, .name-list.e3 span, .tree .e3 { background: #e7eef8; border-color: #b7c6de; }
+.eng-map span.e4, .name-list.e4 span, .tree .e4, .nest .e4, .sound-picks .e4 { background: #f7efd8; border-color: #e0d0a0; }
+.eng-map span.e5, .name-list.e5 span, .tree .e5 { background: #eceaf6; border-color: #c5c0de; }
+.eng-map span.e6, .name-list.e6 span, .tree .e6 { background: #e6f3f3; border-color: #b3d4d4; }
+.eng-map span.e7, .name-list.e7 span, .tree .e7 { background: #f3eee6; border-color: #d4c8b4; }
+.eng-map span.e8, .name-list.e8 span, .tree .e8 { background: #e8eef2; border-color: #b8c6d0; }
+html[data-theme="dark"] .eng-map span.e1,
+html[data-theme="dark"] .name-list.e1 span,
+html[data-theme="dark"] .tree .e1,
+html[data-theme="dark"] .sound-picks .e1 { background: #3a2428; border-color: #6a4048; }
+html[data-theme="dark"] .eng-map span.e2,
+html[data-theme="dark"] .name-list.e2 span,
+html[data-theme="dark"] .tree .e2 { background: #24342a; border-color: #3f5c48; }
+html[data-theme="dark"] .eng-map span.e3,
+html[data-theme="dark"] .name-list.e3 span,
+html[data-theme="dark"] .tree .e3 { background: #243044; border-color: #3f5270; }
+html[data-theme="dark"] .eng-map span.e4,
+html[data-theme="dark"] .name-list.e4 span,
+html[data-theme="dark"] .tree .e4,
+html[data-theme="dark"] .nest .e4,
+html[data-theme="dark"] .sound-picks .e4 { background: #3a3420; border-color: #6a5c38; }
+html[data-theme="dark"] .eng-map span.e5,
+html[data-theme="dark"] .name-list.e5 span,
+html[data-theme="dark"] .tree .e5 { background: #2c2a3c; border-color: #524e6a; }
+html[data-theme="dark"] .eng-map span.e6,
+html[data-theme="dark"] .name-list.e6 span,
+html[data-theme="dark"] .tree .e6 { background: #243434; border-color: #3f5c5c; }
+html[data-theme="dark"] .eng-map span.e7,
+html[data-theme="dark"] .name-list.e7 span,
+html[data-theme="dark"] .tree .e7 { background: #343028; border-color: #5c5444; }
+html[data-theme="dark"] .eng-map span.e8,
+html[data-theme="dark"] .name-list.e8 span,
+html[data-theme="dark"] .tree .e8 { background: #283038; border-color: #465460; }
+.tree {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 16px;
+  max-width: 420px;
+}
+.tree .tr {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.tree .tr b {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.tree .tr span { color: var(--muted); font-size: 13px; }
+.tree .kids {
+  margin: 6px 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tree .kids i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 2px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+}
+.tree .kids i.here { font-weight: 700; border-color: var(--text); }
+.name-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+.name-list span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+.name-list span.here {
+  border-color: var(--text);
+  background: var(--bg);
+  font-weight: 700;
+}
+.nest {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 16px;
+  max-width: 420px;
+}
+.nest div {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.nest .n2 { margin-left: 18px; }
+.nest .n3 { margin-left: 36px; }
+.nest b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.nest span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.do {
+  list-style: none;
+  padding: 0;
+  max-width: 65ch;
+}
+.do li {
+  margin: 0 0 8px;
+  padding: 0;
 }
 
 /* Sections & headings */
@@ -441,9 +763,23 @@ footer {
   nav.doc-contents a.sub { padding-left: 0; }
   .screen-row { grid-template-columns: 1fr; gap: 16px; }
   .cols-2 { grid-template-columns: 1fr; }
+  .sound-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .see-tracks { grid-template-columns: 1fr 1fr; }
+  .see-knob { grid-column: 1 / -1; padding-top: 0; }
+  .lcd img.full { width: 100%; height: auto; }
+  .track-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .save-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .see-name { grid-template-columns: 1fr; }
+  .see-name .see-knob { padding-top: 0; }
+  .eng-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lcd-mark { width: 100%; }
 }
 @media print {
-  .topbar, nav.doc-contents, .filters { display: none; }
+  .topbar, nav.doc-contents, .filters, .mode-tabs { display: none; }
+  html[data-mode] .details-only,
+  html[data-mode] .start-only { display: revert !important; }
+  html[data-lang="en"] [data-fr] { display: none !important; }
+  html[data-lang="fr"] [data-en] { display: none !important; }
   .layout { display: block; max-width: 100%; padding: 0; }
   .screen-row, .step { break-inside: avoid; }
 }
@@ -481,24 +817,33 @@ footer {
   <div class="toc-title" data-en>Contents</div>
   <div class="toc-title" data-fr>Sommaire</div>
 
-  <a href="#quickstart"><span data-en>1A. Quick Start: Play, Record &amp; Save</span><span data-fr>1A. Démarrer : Jouer, Enregistrer, Sauver</span></a>
-  <a href="#quickstart-synth"><span data-en>1B. Quick Start: Synth &amp; Envelopes</span><span data-fr>1B. Bases du synthé &amp; enveloppes</span></a>
-  <a href="#panel"><span data-en>2. Exact FM-1 Layout</span><span data-fr>2. Plan exact du FM-1</span></a>
-  <a href="#cheatsheet" class="sub"><span data-en>Do this → Get that</span><span data-fr>Je veux… → Je fais…</span></a>
-  <a href="#screen"><span data-en>3. Reading the Screen</span><span data-fr>3. Lire l'écran</span></a>
-  <a href="#pages"><span data-en>4. Every Screen</span><span data-fr>4. Chaque écran</span></a>
-  <a href="#pg-home" class="sub">HOME</a>
-  <a href="#pg-osc" class="sub">EDIT · OSC</a>
-  <a href="#pg-filter" class="sub">EDIT · FILTER</a>
-  <a href="#pg-vowel" class="sub">EDIT · VOWEL &amp; SUB</a>
-  <a href="#pg-mod" class="sub">LFO · MOD</a>
-  <a href="#pg-env" class="sub">ENV</a>
-  <a href="#pg-seq" class="sub">SEQ</a>
-  <a href="#pg-kit" class="sub">FANFARE / DRUMS</a>
-  <a href="#pg-menu" class="sub"><span data-en>Menu (Hold HOME)</span><span data-fr>Menu (Tenir HOME)</span></a>
-  <a href="#sounds"><span data-en>5. All BRUSSELS Sounds</span><span data-fr>5. Tous les sons</span></a>
-  <a href="#limits"><span data-en>6. Good to Know</span><span data-fr>6. Bon à savoir</span></a>
-  <a href="#install"><span data-en>7. Install &amp; UBOOT</span><span data-fr>7. Installer &amp; UBOOT</span></a>
+  <div class="start-only">
+    <a href="#start"><span data-en>Play</span><span data-fr>Jouer</span></a>
+    <a href="#record"><span data-en>Record</span><span data-fr>Enregistrer</span></a>
+    <a href="#find"><span data-en>Find a sound</span><span data-fr>Trouver un son</span></a>
+    <a href="#oriental"><span data-en>New sounds</span><span data-fr>Nouveaux sons</span></a>
+  </div>
+
+  <div class="details-only">
+    <a href="#quickstart"><span data-en>Play</span><span data-fr>Jouer</span></a>
+    <a href="#find-details"><span data-en>Find a sound</span><span data-fr>Trouver un son</span></a>
+    <a href="#quickstart-synth"><span data-en>Sound</span><span data-fr>Son</span></a>
+    <a href="#panel"><span data-en>Panel</span><span data-fr>Façade</span></a>
+    <a href="#screen"><span data-en>Screen</span><span data-fr>Écran</span></a>
+    <a href="#pages"><span data-en>Pages</span><span data-fr>Pages</span></a>
+    <a href="#pg-home" class="sub">HOME</a>
+    <a href="#pg-osc" class="sub">EDIT · OSC</a>
+    <a href="#pg-filter" class="sub">EDIT · FILTER</a>
+    <a href="#pg-vowel" class="sub">EDIT · VOWEL &amp; SUB</a>
+    <a href="#pg-mod" class="sub">LFO · MOD</a>
+    <a href="#pg-env" class="sub">ENV</a>
+    <a href="#pg-seq" class="sub">SEQ</a>
+    <a href="#pg-kit" class="sub">FANFARE / DRUMS</a>
+    <a href="#pg-menu" class="sub">MENU</a>
+    <a href="#sounds"><span data-en>Sounds</span><span data-fr>Sons</span></a>
+    <a href="#limits"><span data-en>Notes</span><span data-fr>Notes</span></a>
+    <a href="#install"><span data-en>Install</span><span data-fr>Installer</span></a>
+  </div>
 </nav>
 
 <main>
@@ -507,256 +852,452 @@ footer {
 <div class="intro">
   <div class="eyebrow" data-en>BRUSSELS 0.9.3 · M-VAVE FM-1</div>
   <div class="eyebrow" data-fr>BRUSSELS 0.9.3 · M-VAVE FM-1</div>
-  <h1 data-en>Make your first sound &amp; beat</h1>
-  <h1 data-fr>Faire ton premier son et ton premier beat</h1>
-  <p class="lead" data-en>BRUSSELS is a custom firmware for the M-VAVE FM-1 (built on JIANT / Felucca). It adds a heavy MS-20 style analog synth with 4 patch cables, 22 original Brussels sounds, a Belgian New Beat drum kit, and crisp white-mode screens. Just where to press and what you hear.</p>
-  <p class="lead" data-fr>BRUSSELS est un programme personnalisé pour le M-VAVE FM-1 (basé sur JIANT / Felucca). Il ajoute un gros synthé analogique esprit MS-20 avec 4 câbles, 22 sons originaux de Bruxelles, une batterie New Beat et un écran clair. Juste où appuyer et ce que tu entends.</p>
+  <h1 data-en>Manual</h1>
+  <h1 data-fr>Mode d’emploi</h1>
+  <div class="mode-tabs" role="tablist" aria-label="Manual level">
+    <button type="button" id="btn-start" class="active" role="tab" aria-selected="true" onclick="setMode('start')"><span data-en>Start</span><span data-fr>Débuter</span></button>
+    <button type="button" id="btn-details" role="tab" aria-selected="false" onclick="setMode('details')"><span data-en>Details</span><span data-fr>Détails</span></button>
+  </div>
 </div>
 
 <div class="note warn">
-  <p style="margin:0" data-en><strong>Before installing on a real FM-1:</strong> use Chrome, Brave, or Edge (Safari has no WebMIDI). Keep a copy of the stock M-VAVE <code>FM-1.fwsc</code> file. If an update ever stops halfway, hold <kbd>OCT−</kbd> + <kbd>OCT+</kbd> for 5 seconds to enter <span class="scr">UBOOT</span> recovery.</p>
-  <p style="margin:0" data-fr><strong>Avant d'installer sur un vrai FM-1 :</strong> utilise Chrome, Brave ou Edge (Safari n'a pas WebMIDI). Garde le fichier M-VAVE <code>FM-1.fwsc</code> d'origine. Si une mise à jour s'interrompt, tiens <kbd>OCT−</kbd> + <kbd>OCT+</kbd> pendant 5 secondes pour ouvrir le mode secours <span class="scr">UBOOT</span>.</p>
+  <p style="margin:0" data-en>Real FM-1: Chrome, Brave or Edge. Keep <code>FM-1.fwsc</code>. Rescue: hold <kbd>OCT−</kbd> + <kbd>OCT+</kbd> 5 s → <span class="scr">UBOOT</span>.</p>
+  <p style="margin:0" data-fr>Vrai FM-1 : Chrome, Brave ou Edge. Garde <code>FM-1.fwsc</code>. Secours : tiens <kbd>OCT−</kbd> + <kbd>OCT+</kbd> 5 s → <span class="scr">UBOOT</span>.</p>
 </div>
 
+<!-- START TAB -->
+<section id="start" class="start-only">
+  <h2 data-en>Play</h2>
+  <h2 data-fr>Jouer</h2>
+  <div class="nest">
+    <div><b>T2</b><span data-en>track</span><span data-fr>piste</span></div>
+    <div class="n2 e4"><b>MANNEKEN</b><span data-en>engine</span><span data-fr>moteur</span></div>
+    <div class="n3"><b>OUD</b><span data-en>sound</span><span data-fr>son</span></div>
+    <div class="n3"><b>FRITES</b><span data-en>sound</span><span data-fr>son</span></div>
+  </div>
+  <div class="see-tracks">
+    <div class="see-knob">
+      <div class="knob-disc" aria-hidden="true"></div>
+      <div class="knob-name">ALGORITHM</div>
+      <div class="see-cap" data-en>Turn: track</div>
+      <div class="see-cap" data-fr>Tourne : piste</div>
+    </div>
+    <figure class="lcd">
+      <img class="full" src="screens/home.png" alt="Screen T1 FANFARE" width="240" height="240">
+      <figcaption><span class="scr">T1</span> · <span class="scr">FANFARE</span> · <span data-en>drums</span><span data-fr>batterie</span></figcaption>
+    </figure>
+    <figure class="lcd">
+      <img class="full" src="screens/t2.png" alt="Screen T2 MANNEKEN" width="240" height="240">
+      <figcaption><span class="scr">T2</span> · <span class="scr">MANNEKEN</span> · <span data-en>synth</span><span data-fr>synthé</span></figcaption>
+    </figure>
+  </div>
+  <div class="track-strip">
+    <span class="on"><b>T1</b><span data-en>drums</span><span data-fr>batterie</span></span>
+    <span><b>T2</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T3</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T4</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T5</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T6</b><span data-en>synth</span><span data-fr>synthé</span></span>
+  </div>
+  <div class="see-name">
+    <div class="see-knob">
+      <div class="knob-disc" aria-hidden="true"></div>
+      <div class="knob-name">PRESETS</div>
+      <div class="see-cap" data-en>Turn: sound</div>
+      <div class="see-cap" data-fr>Tourne : son</div>
+    </div>
+    <figure class="lcd">
+      <div class="lcd-mark"><img class="full" src="screens/t2.png" alt="Screen with preset name FRITES" width="240" height="240"></div>
+      <figcaption data-en>Name: bottom right · <span class="scr">FRITES</span></figcaption>
+      <figcaption data-fr>Nom : en bas à droite · <span class="scr">FRITES</span></figcaption>
+    </figure>
+    <p data-en>Top: <span class="scr">T2 · MANNEKEN</span> = track and engine. The preset name is bottom right. <span class="scr">1/8</span> is the page, not the sound.</p>
+    <p data-fr>Haut : <span class="scr">T2 · MANNEKEN</span> = piste et moteur. Le nom du preset est en bas à droite. <span class="scr">1/8</span> = la page, pas le son.</p>
+  </div>
+  <ul class="do">
+    <li><span data-en><a href="/emu/">Emulator</a> or FM-1.</span><span data-fr><a href="/emu/">Émulateur</a> ou FM-1.</span></li>
+    <li><span data-en>Play the keys.</span><span data-fr>Joue les touches.</span></li>
+  </ul>
+</section>
+
+<section id="record" class="start-only">
+  <h2 data-en>Record</h2>
+  <h2 data-fr>Enregistrer</h2>
+
+  <h3 data-en>Loop</h3>
+  <h3 data-fr>Loop</h3>
+  <ul class="do">
+    <li><span class="knob">ALGORITHM</span> → <span class="scr">T1</span></li>
+    <li><kbd>REC</kbd> · <span data-en>play</span><span data-fr>joue</span> · <kbd>REC</kbd></li>
+    <li><span class="knob">ALGORITHM</span> → <span class="scr">T2</span> · <kbd>REC</kbd> · <span data-en>play</span><span data-fr>joue</span> · <kbd>REC</kbd></li>
+    <li><kbd>PLAY/STOP</kbd></li>
+  </ul>
+  <p data-en>Clear one track: hold <kbd>REC</kbd> + first white key. All tracks: <kbd>SEQ</kbd> + <kbd>REC</kbd>, then <kbd>OCT+</kbd>.</p>
+  <p data-fr>Vider une piste : tiens <kbd>REC</kbd> + première touche blanche. Toutes : <kbd>SEQ</kbd> + <kbd>REC</kbd>, puis <kbd>OCT+</kbd>.</p>
+
+  <h3 data-en>Song</h3>
+  <h3 data-fr>Morceau</h3>
+  <p data-en>Hold <kbd>SAVE</kbd>.</p>
+  <p data-fr>Tiens <kbd>SAVE</kbd>.</p>
+  <div class="save-keys" aria-hidden="true">
+    <span class="hot">PLAY A</span><span class="hot">PLAY B</span><span class="hot">PLAY C</span><span class="hot">PLAY D</span>
+    <span class="hot">STORE A</span><span class="hot">STORE B</span><span class="hot">STORE C</span><span class="hot">STORE D</span>
+    <span></span><span></span><span></span><span></span>
+    <span class="hot">LOOP<br>SONG</span><span class="hot">SONG<br>REC</span><span></span><span class="hot">ARRANGE</span>
+  </div>
+  <ul class="do">
+    <li><span data-en>Hold <kbd>SAVE</kbd> · <span class="scr">STORE A</span></span><span data-fr>Tiens <kbd>SAVE</kbd> · <span class="scr">STORE A</span></span></li>
+    <li><kbd>SEQ</kbd> + <kbd>REC</kbd> · <kbd>OCT+</kbd> · <span data-en>new loop</span><span data-fr>nouvelle loop</span> · <span class="scr">STORE B</span></li>
+    <li><span class="scr">SONG REC</span> · <kbd>PLAY/STOP</kbd> · <span class="scr">PLAY A</span> / <span class="scr">PLAY B</span></li>
+    <li><span class="scr">SONG REC</span> · <span class="scr">LOOP / SONG</span> → <span class="scr">PLAY: THE SONG</span></li>
+  </ul>
+
+  <h3 data-en>Save</h3>
+  <h3 data-fr>Sauver</h3>
+  <ul class="do">
+    <li><kbd>PLAY/STOP</kbd></li>
+    <li><kbd>SAVE</kbd> · <span class="knob">SELECT</span> → <span class="scr">PROJECTS</span></li>
+    <li><span class="knob">KNOB 1</span> · <span class="knob">KNOB 4</span> <span class="scr">SAVE</span> · <kbd>OCT+</kbd></li>
+  </ul>
+</section>
+
+<section id="find" class="start-only">
+  <h2 data-en>Find a sound</h2>
+  <h2 data-fr>Trouver un son</h2>
+  <p data-en><span class="knob">PRESETS</span> walks 159 sounds, then starts again. Look bottom right.</p>
+  <p data-fr><span class="knob">PRESETS</span> parcourt 159 sons, puis recommence. Regarde en bas à droite.</p>
+  <div class="eng-map">
+    <span class="e1"><b>1 FANFARE</b>12</span>
+    <span class="e2"><b>2 SALADE TOUT</b>24</span>
+    <span class="e3"><b>3 SNCB</b>17</span>
+    <span class="e4"><b>4 MANNEKEN</b>56</span>
+    <span class="e5"><b>5 ATOMIUM</b>15</span>
+    <span class="e6"><b>6 THEO PISSBOY</b>17</span>
+    <span class="e7"><b>7 GROTE MARKT</b>10</span>
+    <span class="e8"><b>8 PLUIE</b>8</span>
+  </div>
+  <div class="tree">
+    <div class="tr e4"><b>4 MANNEKEN</b><span>56</span></div>
+    <div class="kids">
+      <i>FRITES</i>
+      <i class="here">OUD</i>
+    </div>
+    <div class="tr e5"><b>5 ATOMIUM</b><span>15</span></div>
+    <div class="kids"><i>WOOD</i></div>
+  </div>
+  <ul class="do">
+    <li><kbd>SAVE</kbd> · <span class="knob">SELECT</span> → <span class="scr">PRESETS</span></li>
+    <li><span class="knob">KNOB 2</span> <span class="scr">ENG</span> · <span class="scr">MANNEK</span> / <span class="scr">FANF</span></li>
+    <li><span class="knob">KNOB 1</span> · <span data-en>name</span><span data-fr>nom</span></li>
+  </ul>
+  <p><span class="scr">MANNEKEN</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e4">
+    <span>GAUFRE</span><span>SOFT PAD</span><span>SQR BASS</span><span>PWM STR</span><span>FRITURE</span><span>SINE KEY</span><span>RAVE</span><span>SUB BASS</span><span>PLUCK</span><span>BRASS</span><span>WIND</span><span>STRINGS</span><span>SYNC LEAD</span><span>RING BELL</span><span>BALLEKES</span><span>JUNO PAD</span><span>REESE</span><span>HOOVER</span><span>DUB STAB</span><span>CELLO</span><span>ARP PLUCK</span><span>MOOG LEAD</span><span>DARK PAD</span><span>GLASS KEYS</span><span>ORGAN SQR</span><span class="here">FRITES</span><span>ZUKUNFT</span><span>DIKKENEK</span><span>STOEMP</span><span>MOLENBEEK</span><span>IXELLES</span><span>TROTINETTE</span><span>PIKNIK</span><span>STIB DELAY</span><span>MADOU</span><span>HELMET</span><span>LOUISE</span><span>RIBAUCOURT</span><span>OSTEND</span><span>EG BAS</span><span>RANDOM KINDNESS</span><span>NOTE VOLEE</span><span>ROSE HAUT</span><span>EUCLIDE</span><span>CHAOS BAS</span><span>SOUS SOL</span><span>PHRASE</span><span class="here">OUD</span><span>QANUN</span><span>NEY</span><span>SAZ</span><span>MIZMAR</span><span>ORIENT</span><span>ORIENT LD</span><span>DABKE BASS</span><span>RABABA</span>
+  </div>
+  <p><span class="scr">FANFARE</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e1">
+    <span>DRUM-X</span><span>909 CLUB</span><span>808 BOOM</span><span>LOFI DUST</span><span>INDUSTRIAL</span><span>ACOUSTIC</span><span>DUB ROOTS</span><span>TECHNO RAW</span><span>BREAKS</span><span>NEW BEAT</span><span class="here">DARBUKA</span><span class="here">DABKE</span>
+  </div>
+</section>
+
+<section id="oriental" class="start-only">
+  <h2 data-en>New sounds</h2>
+  <h2 data-fr>Nouveaux sons</h2>
+  <p data-en><span class="scr">MANNEKEN</span> after <span class="scr">PHRASE</span> · <span class="scr">FANFARE</span> <span class="scr">DARBUKA</span> <span class="scr">DABKE</span> · <kbd>SCL</kbd> <span class="scr">HIJAZ</span></p>
+  <p data-fr><span class="scr">MANNEKEN</span> après <span class="scr">PHRASE</span> · <span class="scr">FANFARE</span> <span class="scr">DARBUKA</span> <span class="scr">DABKE</span> · <kbd>SCL</kbd> <span class="scr">HIJAZ</span></p>
+  <div class="sound-picks">
+    <div class="e4"><strong><span class="scr">OUD</span></strong></div>
+    <div class="e4"><strong><span class="scr">QANUN</span></strong></div>
+    <div class="e4"><strong><span class="scr">NEY</span></strong></div>
+    <div class="e4"><strong><span class="scr">SAZ</span></strong></div>
+    <div class="e4"><strong><span class="scr">MIZMAR</span></strong></div>
+    <div class="e4"><strong><span class="scr">ORIENT</span></strong></div>
+    <div class="e4"><strong><span class="scr">ORIENT LD</span></strong></div>
+    <div class="e4"><strong><span class="scr">DABKE BASS</span></strong></div>
+    <div class="e4"><strong><span class="scr">RABABA</span></strong></div>
+    <div class="e1"><strong><span class="scr">DARBUKA</span></strong></div>
+    <div class="e1"><strong><span class="scr">DABKE</span></strong></div>
+  </div>
+</section>
+
 <!-- 1A. QUICK START: PLAY, RECORD, LENGTH, ERASE, SAVE (ZERO JARGON) -->
-<section id="quickstart">
-  <h2 data-en>1A. Quick Start — Play, Record, Erase &amp; Save (No Synth Knowledge Needed)</h2>
-  <h2 data-fr>1A. Démarrer — Jouer, Enregistrer, Effacer &amp; Sauver (zéro jargon synthé)</h2>
-  <p data-en>Never used a synthesizer before? Start here. Words in <span class="scr">CAPITALS</span> match the screen. Rounded tags like <span class="knob">PRESETS</span> are knobs you turn. Square tags like <kbd>REC</kbd> are buttons you press.</p>
-  <p data-fr>Tu n'as jamais touché un synthé ? Commence ici. Les mots en <span class="scr">MAJUSCULES</span> sont ceux de l'écran. Les pastilles rondes comme <span class="knob">PRESETS</span> sont des molettes à tourner. Les touches carrées comme <kbd>REC</kbd> sont des boutons à appuyer.</p>
+<section id="quickstart" class="details-only">
+  <h2 data-en>Play</h2>
+  <h2 data-fr>Jouer</h2>
+
+  <div class="nest">
+    <div><b>T2</b><span data-en>track</span><span data-fr>piste</span></div>
+    <div class="n2 e4"><b>MANNEKEN</b><span data-en>engine</span><span data-fr>moteur</span></div>
+    <div class="n3"><b>OUD</b><span data-en>sound</span><span data-fr>son</span></div>
+    <div class="n3"><b>FRITES</b><span data-en>sound</span><span data-fr>son</span></div>
+  </div>
+
+  <div class="see-tracks">
+    <div class="see-knob">
+      <div class="knob-disc" aria-hidden="true"></div>
+      <div class="knob-name">ALGORITHM</div>
+      <div class="see-cap" data-en>Turn: track</div>
+      <div class="see-cap" data-fr>Tourne : piste</div>
+    </div>
+    <figure class="lcd">
+      <img class="full" src="screens/home.png" alt="Screen T1 FANFARE" width="240" height="240">
+      <figcaption><span class="scr">T1</span> · <span class="scr">FANFARE</span> · <span data-en>drums</span><span data-fr>batterie</span></figcaption>
+    </figure>
+    <figure class="lcd">
+      <img class="full" src="screens/t2.png" alt="Screen T2 MANNEKEN" width="240" height="240">
+      <figcaption><span class="scr">T2</span> · <span class="scr">MANNEKEN</span> · <span data-en>synth</span><span data-fr>synthé</span></figcaption>
+    </figure>
+  </div>
+  <div class="track-strip">
+    <span class="on"><b>T1</b><span data-en>drums</span><span data-fr>batterie</span></span>
+    <span><b>T2</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T3</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T4</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T5</b><span data-en>synth</span><span data-fr>synthé</span></span>
+    <span><b>T6</b><span data-en>synth</span><span data-fr>synthé</span></span>
+  </div>
+
+  <div class="see-name">
+    <div class="see-knob">
+      <div class="knob-disc" aria-hidden="true"></div>
+      <div class="knob-name">PRESETS</div>
+      <div class="see-cap" data-en>Turn: sound</div>
+      <div class="see-cap" data-fr>Tourne : son</div>
+    </div>
+    <figure class="lcd">
+      <div class="lcd-mark"><img class="full" src="screens/t2.png" alt="Screen with preset name FRITES" width="240" height="240"></div>
+      <figcaption data-en>Name: bottom right · <span class="scr">FRITES</span></figcaption>
+      <figcaption data-fr>Nom : en bas à droite · <span class="scr">FRITES</span></figcaption>
+    </figure>
+    <p data-en>Top: <span class="scr">T2 · MANNEKEN</span> = track and engine. The preset name is bottom right. <span class="scr">1/8</span> is the page, not the sound.</p>
+    <p data-fr>Haut : <span class="scr">T2 · MANNEKEN</span> = piste et moteur. Le nom du preset est en bas à droite. <span class="scr">1/8</span> = la page, pas le son.</p>
+  </div>
 
   <div class="steps">
     <div class="step">
       <div class="step-num">01</div>
       <div>
-        <h3 data-en>Pick a track and a sound</h3>
-        <h3 data-fr>Choisir une piste et un son</h3>
-        <p data-en>Turn <span class="knob">ALGORITHM</span> (left of the screen) to pick a track from <span class="scr">T1</span> to <span class="scr">T6</span> (<span class="scr">T1</span> is drums, <span class="scr">T2</span> is <span class="scr">MANNEKEN</span> bass/synth). Turn <span class="knob">PRESETS</span> to pick a sound (try <span class="scr">FRITES</span> or <span class="scr">NEW BEAT</span>). Play the bottom keys.</p>
-        <p data-fr>Tourne <span class="knob">ALGORITHM</span> (à gauche de l'écran) pour choisir une piste de <span class="scr">T1</span> à <span class="scr">T6</span> (<span class="scr">T1</span> = batterie, <span class="scr">T2</span> = synthé <span class="scr">MANNEKEN</span>). Tourne <span class="knob">PRESETS</span> pour choisir un son (essaie <span class="scr">FRITES</span> ou <span class="scr">NEW BEAT</span>). Joue sur les touches en bas.</p>
+        <h3 data-en>Track</h3>
+        <h3 data-fr>Piste</h3>
+        <p><span class="knob">ALGORITHM</span> · <span class="knob">PRESETS</span> · <span data-en>keys</span><span data-fr>touches</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">02</div>
       <div>
-        <h3 data-en>Record a sequence live</h3>
-        <h3 data-fr>Enregistrer une séquence en direct</h3>
-        <p data-en>Press <kbd>PLAY/STOP</kbd> to start the loop, then press <kbd>REC</kbd>. Play your beat or melody on the keys — it records straight into the loop. Press <kbd>REC</kbd> again when you want to stop recording while keeping the loop playing.</p>
-        <p data-fr>Appuie sur <kbd>PLAY/STOP</kbd> pour lancer la boucle, puis sur <kbd>REC</kbd>. Joue ton rythme ou ta mélodie sur les touches : tout s'enregistre en direct. Rappuie sur <kbd>REC</kbd> pour arrêter d'enregistrer tout en laissant la boucle tourner.</p>
+        <h3 data-en>Record</h3>
+        <h3 data-fr>Enregistrer</h3>
+        <p><kbd>REC</kbd> · <span data-en>play</span><span data-fr>joue</span> · <kbd>REC</kbd></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">03</div>
       <div>
-        <h3 data-en>Choose the number of steps: 1 to 64 steps per track</h3>
-        <h3 data-fr>Choisir le nombre de pas : de 1 à 64 pas par piste</h3>
-        <p data-en>By default each track loops over <strong>16 steps</strong> (1 bar). You can stretch any track up to <strong>64 steps</strong> (4 bars): press <kbd>SEQ</kbd> to open <span class="scr">PATTERN</span> (or <strong>hold <kbd>SEQ</kbd></strong> anywhere) and turn <span class="knob">KNOB 1</span> (<span class="scr">LEN</span>) to pick 16, 32, 48, 64 — or any number from 1 to 64. On <span class="scr">SEQ → STEP</span>, <span class="knob">KNOB 1</span> scrolls through all 64 steps (shown 16 at a time). Each of the 6 tracks can have its own length.</p>
-        <p data-fr>Par défaut chaque piste tourne sur <strong>16 pas</strong> (1 mesure). Tu peux l'allonger jusqu'à <strong>64 pas</strong> (4 mesures) : appuie sur <kbd>SEQ</kbd> sur la page <span class="scr">PATTERN</span> (ou <strong>tiens <kbd>SEQ</kbd></strong> depuis n'importe où) et tourne <span class="knob">KNOB 1</span> (<span class="scr">LEN</span>) sur 16, 32, 48, 64 — ou n'importe quel chiffre de 1 à 64. Sur <span class="scr">SEQ → STEP</span>, <span class="knob">KNOB 1</span> parcourt tous les 64 pas (affichés 16 par 16). Chaque piste peut avoir sa propre longueur.</p>
+        <h3 data-en>Length</h3>
+        <h3 data-fr>Longueur</h3>
+        <p><kbd>SEQ</kbd> · <span class="scr">PATTERN</span> · <span class="knob">KNOB 1</span> <span class="scr">LEN</span> · 16–64</p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">04</div>
       <div>
-        <h3 data-en>Switch between sequences (<span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span>, <span class="scr">D</span>) &amp; build a full song</h3>
-        <h3 data-fr>Changer de séquence (<span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span>, <span class="scr">D</span>) et construire une chanson</h3>
-        <p data-en>One project holds <strong>4 separate sections (<span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span>, <span class="scr">D</span>)</strong> — for example <span class="scr">A</span> = intro, <span class="scr">B</span> = verse, <span class="scr">C</span> = chorus, <span class="scr">D</span> = break. Each section keeps its own 6 tracks (sounds + up to 64 steps).<br>
-        <strong>1. Switch section live (try it on the emulator or FM-1!):</strong> hold <kbd>SAVE</kbd> and tap the first 4 keys to jump between <span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span>, <span class="scr">D</span> — or press <kbd>SAVE</kbd> → <span class="scr">PROJECT</span> and turn <span class="knob">KNOB 1</span>.<br>
-        <strong>2. Load a ready-made pattern onto 1 track:</strong> press <kbd>SEQ</kbd> and turn <span class="knob">PRESETS</span>, then press <kbd>OCT+</kbd> to load (<kbd>OCT−</kbd> cancels).<br>
-        <strong>3. Chain sections into a song:</strong> press <kbd>SAVE</kbd> → turn <span class="knob">SELECT</span> to <span class="scr">ARRANGE</span>. Press <kbd>OCT+</kbd> to add a row (up to 16 rows), pick which section (<span class="scr">A</span>–<span class="scr">D</span>) and how many bars it plays (e.g. <code>A×4 → B×8 → C×4 → A×4</code>), then press <kbd>PLAY/STOP</kbd>.</p>
-        <p data-fr>Un projet contient <strong>4 parties indépendantes (<span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span>, <span class="scr">D</span>)</strong> — par exemple <span class="scr">A</span> = intro, <span class="scr">B</span> = couplet, <span class="scr">C</span> = refrain, <span class="scr">D</span> = break. Chaque partie garde ses propres 6 pistes (sons + jusqu'à 64 pas).<br>
-        <strong>1. Changer de partie en direct (à tester sur l'émulateur ou le FM-1 !) :</strong> tiens <kbd>SAVE</kbd> et appuie sur les 4 premières touches pour sauter entre <span class="scr">A</span>, <span class="scr">B</span>, <span class="scr">C</span> et <span class="scr">D</span> — ou appuie sur <kbd>SAVE</kbd> → <span class="scr">PROJECT</span> et tourne <span class="knob">KNOB 1</span>.<br>
-        <strong>2. Charger une séquence prête sur 1 piste :</strong> appuie sur <kbd>SEQ</kbd> et tourne <span class="knob">PRESETS</span>, puis <kbd>OCT+</kbd> pour charger (<kbd>OCT−</kbd> annule).<br>
-        <strong>3. Enchaîner les parties en vraie chanson :</strong> appuie sur <kbd>SAVE</kbd> → tourne <span class="knob">SELECT</span> sur <span class="scr">ARRANGE</span>. Appuie sur <kbd>OCT+</kbd> pour ajouter une ligne (jusqu'à 16 lignes), choisis la partie (<span class="scr">A</span>–<span class="scr">D</span>) et son nombre de mesures (ex. <code>A×4 → B×8 → C×4 → A×4</code>), puis lance <kbd>PLAY/STOP</kbd>.</p>
+        <h3 data-en>Song</h3>
+        <h3 data-fr>Morceau</h3>
+        <p data-en>Hold <kbd>SAVE</kbd>.</p>
+        <p data-fr>Tiens <kbd>SAVE</kbd>.</p>
+        <div class="save-keys" aria-hidden="true">
+          <span class="hot">PLAY A</span><span class="hot">PLAY B</span><span class="hot">PLAY C</span><span class="hot">PLAY D</span>
+          <span class="hot">STORE A</span><span class="hot">STORE B</span><span class="hot">STORE C</span><span class="hot">STORE D</span>
+          <span></span><span></span><span></span><span></span>
+          <span class="hot">LOOP<br>SONG</span><span class="hot">SONG<br>REC</span><span></span><span class="hot">ARRANGE</span>
+        </div>
+        <p><span class="scr">STORE A</span> · <span class="scr">STORE B</span> · <span class="scr">SONG REC</span> · <span class="scr">PLAY A</span> / <span class="scr">PLAY B</span> · <span class="scr">LOOP / SONG</span></p>
+        <p><span class="scr">ARRANGE</span> · <kbd>OCT+</kbd> · <span class="knob">KNOB 2</span> · <span class="knob">KNOB 3</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">05</div>
       <div>
-        <h3 data-en>Erase a note, clear a track, or delete a song</h3>
-        <h3 data-fr>Effacer une note, vider une piste ou supprimer une partie</h3>
-        <p data-en><strong>Metronome (instant, from any page):</strong> hold <kbd>REC</kbd> + turn <span class="knob">KNOB 1</span> (or press the <strong>2nd white piano key</strong> on the FM-1) to cycle <span class="scr">CLICK</span>: <span class="scr">OFF</span> (silent) / <span class="scr">REC</span> (only while recording) / <span class="scr">ON</span> (always while playing). Volume &amp; count-in: hold <kbd>HOME</kbd> → <span class="scr">AUDIO</span>.<br><strong>Clear only the active track (instant):</strong> hold <kbd>REC</kbd> + press the <strong>1st white piano key</strong> (far left = <span class="scr">CLEAR</span>). Hold <kbd>SEQ</kbd> + <kbd>REC</kbd> to clear all tracks.<br><strong>Erase 1 note:</strong> press <kbd>SEQ</kbd> → <span class="scr">STEP</span> → pick the step with <span class="knob">KNOB 1</span> → turn <span class="knob">KNOB 3</span> (<span class="scr">TIME</span>) to <span class="scr">REST</span> (or hold <kbd>SEQ</kbd> + press the <strong>last white piano key</strong> on the far right).</p>
-        <p data-fr><strong>Métronome (direct, depuis n'importe quelle page) :</strong> maintiens <kbd>REC</kbd> + tourne <span class="knob">KNOB 1</span> (ou appuie sur la <strong>2e touche blanche du clavier du FM-1</strong>) pour basculer <span class="scr">CLICK</span> : <span class="scr">OFF</span> (silencieux) / <span class="scr">REC</span> (seulement en enregistrement) / <span class="scr">ON</span> (toujours actif en lecture). Volume et pré-décompte : maintiens <kbd>HOME</kbd> → <span class="scr">AUDIO</span>.<br><strong>Vider uniquement la piste active (direct) :</strong> maintiens <kbd>REC</kbd> + appuie sur la <strong>1re touche blanche du clavier</strong> (tout à gauche = <span class="scr">CLEAR</span>). Maintiens <kbd>SEQ</kbd> + <kbd>REC</kbd> pour vider toutes les pistes.<br><strong>Effacer 1 note :</strong> <kbd>SEQ</kbd> → <span class="scr">STEP</span> → choisis le pas avec <span class="knob">KNOB 1</span> → tourne <span class="knob">KNOB 3</span> (<span class="scr">TIME</span>) sur <span class="scr">REST</span> (ou maintiens <kbd>SEQ</kbd> + appuie sur la <strong>dernière touche blanche</strong> tout à droite).</p>
+        <h3 data-en>Erase</h3>
+        <h3 data-fr>Effacer</h3>
+        <p data-en><kbd>REC</kbd> + 1st white key · this track</p>
+        <p data-fr><kbd>REC</kbd> + 1re touche blanche · cette piste</p>
+        <p><kbd>SEQ</kbd> + <kbd>REC</kbd> · <kbd>OCT+</kbd> · <span data-en>all</span><span data-fr>tout</span></p>
+        <p><kbd>SEQ</kbd> · <span class="scr">STEP</span> · <span class="knob">KNOB 3</span> <span class="scr">REST</span></p>
+        <p><kbd>REC</kbd> + <span class="knob">KNOB 1</span> · <span class="scr">CLICK</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">06</div>
       <div>
-        <h3 data-en>Save a sound &amp; save your song</h3>
-        <h3 data-fr>Sauvegarder un son et sauvegarder ta chanson</h3>
-        <p data-en><strong>Save a sound:</strong> press <kbd>SAVE</kbd> → turn <span class="knob">SELECT</span> to <span class="scr">USER</span> → pick a <span class="scr">SLOT</span> with <span class="knob">KNOB 1</span> → press <kbd>OCT+</kbd> (<span class="scr">SAVE</span>), name it, and confirm with <kbd>OCT+</kbd>. (On the same page you can also <span class="scr">LOAD</span> or <span class="scr">ERASE</span> a saved sound.)<br><strong>Save your whole song:</strong> press <kbd>PLAY/STOP</kbd> to stop playback first, press <kbd>SAVE</kbd> → <span class="scr">PROJECT</span> → pick a <span class="scr">SLOT</span> with <span class="knob">KNOB 1</span> → press <kbd>OCT+</kbd> (<span class="scr">SAVE</span>).</p>
-        <p data-fr><strong>Sauvegarder un son :</strong> appuie sur <kbd>SAVE</kbd> → tourne <span class="knob">SELECT</span> sur <span class="scr">USER</span> → choisis un <span class="scr">SLOT</span> avec <span class="knob">KNOB 1</span> → appuie sur <kbd>OCT+</kbd> (<span class="scr">SAVE</span>), donne-lui un nom et confirme avec <kbd>OCT+</kbd>. (Au même endroit tu peux aussi <span class="scr">LOAD</span> ou <span class="scr">ERASE</span> un son.)<br><strong>Sauvegarder toute ta chanson :</strong> arrête d'abord la lecture (<kbd>PLAY/STOP</kbd>), appuie sur <kbd>SAVE</kbd> → <span class="scr">PROJECT</span> → choisis un <span class="scr">SLOT</span> avec <span class="knob">KNOB 1</span> → appuie sur <kbd>OCT+</kbd> (<span class="scr">SAVE</span>).</p>
+        <h3 data-en>Save</h3>
+        <h3 data-fr>Sauver</h3>
+        <p><span data-en>Sound</span><span data-fr>Son</span> · <kbd>SAVE</kbd> · <span class="scr">USER</span> · <span class="knob">KNOB 4</span> <span class="scr">SAVE</span> · <kbd>OCT+</kbd></p>
+        <p><span data-en>Song</span><span data-fr>Morceau</span> · <kbd>PLAY/STOP</kbd> · <kbd>SAVE</kbd> · <span class="scr">PROJECTS</span> · <span class="knob">KNOB 4</span> <span class="scr">SAVE</span> · <kbd>OCT+</kbd></p>
       </div>
     </div>
   </div>
 </section>
 
+<section id="find-details" class="details-only">
+  <h2 data-en>Find a sound</h2>
+  <h2 data-fr>Trouver un son</h2>
+  <p data-en><span class="knob">PRESETS</span> walks 159 sounds, then starts again. Look bottom right.</p>
+  <p data-fr><span class="knob">PRESETS</span> parcourt 159 sons, puis recommence. Regarde en bas à droite.</p>
+  <div class="eng-map">
+    <span class="e1"><b>1 FANFARE</b>12</span>
+    <span class="e2"><b>2 SALADE TOUT</b>24</span>
+    <span class="e3"><b>3 SNCB</b>17</span>
+    <span class="e4"><b>4 MANNEKEN</b>56</span>
+    <span class="e5"><b>5 ATOMIUM</b>15</span>
+    <span class="e6"><b>6 THEO PISSBOY</b>17</span>
+    <span class="e7"><b>7 GROTE MARKT</b>10</span>
+    <span class="e8"><b>8 PLUIE</b>8</span>
+  </div>
+  <div class="tree">
+    <div class="tr e4"><b>4 MANNEKEN</b><span>56</span></div>
+    <div class="kids">
+      <i>FRITES</i>
+      <i class="here">OUD</i>
+    </div>
+    <div class="tr e5"><b>5 ATOMIUM</b><span>15</span></div>
+    <div class="kids"><i>WOOD</i></div>
+  </div>
+  <ul class="do">
+    <li><kbd>SAVE</kbd> · <span class="knob">SELECT</span> → <span class="scr">PRESETS</span></li>
+    <li><span class="knob">KNOB 2</span> <span class="scr">ENG</span> · <span data-en>one engine</span><span data-fr>un moteur</span></li>
+    <li><span class="knob">KNOB 1</span> · <span data-en>name</span><span data-fr>nom</span></li>
+    <li><span class="knob">KNOB 4</span> <span class="scr">LIST</span> · <span class="scr">ALL</span> <span class="scr">FAV</span> <span class="scr">BASS</span> <span class="scr">LEAD</span> <span class="scr">PAD</span> <span class="scr">KEYS</span> <span class="scr">PLUCK</span> <span class="scr">BELL</span> <span class="scr">VOX</span> <span class="scr">DRUM</span> <span class="scr">FX</span></li>
+  </ul>
+  <p><span class="scr">MANNEKEN</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e4">
+    <span>GAUFRE</span><span>SOFT PAD</span><span>SQR BASS</span><span>PWM STR</span><span>FRITURE</span><span>SINE KEY</span><span>RAVE</span><span>SUB BASS</span><span>PLUCK</span><span>BRASS</span><span>WIND</span><span>STRINGS</span><span>SYNC LEAD</span><span>RING BELL</span><span>BALLEKES</span><span>JUNO PAD</span><span>REESE</span><span>HOOVER</span><span>DUB STAB</span><span>CELLO</span><span>ARP PLUCK</span><span>MOOG LEAD</span><span>DARK PAD</span><span>GLASS KEYS</span><span>ORGAN SQR</span><span class="here">FRITES</span><span>ZUKUNFT</span><span>DIKKENEK</span><span>STOEMP</span><span>MOLENBEEK</span><span>IXELLES</span><span>TROTINETTE</span><span>PIKNIK</span><span>STIB DELAY</span><span>MADOU</span><span>HELMET</span><span>LOUISE</span><span>RIBAUCOURT</span><span>OSTEND</span><span>EG BAS</span><span>RANDOM KINDNESS</span><span>NOTE VOLEE</span><span>ROSE HAUT</span><span>EUCLIDE</span><span>CHAOS BAS</span><span>SOUS SOL</span><span>PHRASE</span><span class="here">OUD</span><span>QANUN</span><span>NEY</span><span>SAZ</span><span>MIZMAR</span><span>ORIENT</span><span>ORIENT LD</span><span>DABKE BASS</span><span>RABABA</span>
+  </div>
+  <p><span class="scr">FANFARE</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e1">
+    <span>DRUM-X</span><span>909 CLUB</span><span>808 BOOM</span><span>LOFI DUST</span><span>INDUSTRIAL</span><span>ACOUSTIC</span><span>DUB ROOTS</span><span>TECHNO RAW</span><span>BREAKS</span><span>NEW BEAT</span><span class="here">DARBUKA</span><span class="here">DABKE</span>
+  </div>
+  <p><span class="scr">SALADE TOUT</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e2">
+    <span>CMOS BIRD</span><span>CMOS TRILL</span><span>CMOS MONKEY</span><span>CMOS BUG</span><span>CRICKET</span><span>TREE CRICKT</span><span>KATYDID</span><span>CICADA</span><span>TREEFROG</span><span>TOAD</span><span>BULLFROG</span><span>CANARY</span><span>CARDINAL</span><span>DOVE</span><span>OWL</span><span>PEEPER</span><span>BAT</span><span>MOSQUITO</span><span>BEE</span><span>FLY</span><span>WOLF</span><span>DOG BARK</span><span>ROAR</span><span>PURR</span>
+  </div>
+  <p><span class="scr">SNCB</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e3">
+    <span>GARE MIDI</span><span>BYTE VAR</span><span>BYTE BENT</span><span>BYTE TONE</span><span>FLOAT FM</span><span>FLOAT ARP</span><span>FLOAT PAD</span><span>PULSE LD</span><span>WAVE BASS</span><span>8BIT KEYS</span><span>WAVE LEAD</span><span>STEP LEAD</span><span>CHIP PAD</span><span>GB ARP</span><span>TRI BASS</span><span>SOFT CHIP</span><span>SAW CHIP</span>
+  </div>
+  <p><span class="scr">ATOMIUM</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e5">
+    <span>TINE EP</span><span>BELL</span><span>FM BASS</span><span>BRASS</span><span>PAD</span><span>MARIMBA</span><span>ORGAN</span><span>PLUCK</span><span>ICE BELL</span><span>DX KEYS</span><span>FM PLUCK</span><span>SOFT BELL</span><span>FM STRINGS</span><span>HARD BASS</span><span>WOOD</span>
+  </div>
+  <p><span class="scr">THEO PISSBOY</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e6">
+    <span>BRASS</span><span>ORGAN</span><span>STRING</span><span>RESO</span><span>BELL</span><span>WIRE</span><span>GROWL</span><span>FB BASS</span><span>CZ PIANO</span><span>GLASS PAD</span><span>DIGI STAB</span><span>SYN BASS</span><span>VOX PAD</span><span>HARP</span><span>PD LEAD</span><span>RING KEYS</span><span>SOUND OF C</span>
+  </div>
+  <p><span class="scr">GROTE MARKT</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e7">
+    <span>FULL ORGAN</span><span>JAZZ PERC</span><span>GOSPEL</span><span>SOFT FLUTE</span><span>ROCK DRIVE</span><span>DUB ORGAN</span><span>SOFT KEYS</span><span>CHURCH</span><span>WAVE ORGAN</span><span>REED BASS</span>
+  </div>
+  <p><span class="scr">PLUIE</span> · <span data-en>sounds</span><span data-fr>sons</span></p>
+  <div class="name-list e8">
+    <span>WIND</span><span>RAIN</span><span>ARCADE</span><span>METAL</span><span>SEA</span><span>HISS PAD</span><span>CRACKLE</span><span>TAPE AIR</span>
+  </div>
+</section>
+
 <!-- 1B. QUICK START: SYNTH & ENVELOPES -->
-<section id="quickstart-synth">
-  <h2 data-en>1B. Quick Start — Shape Your Sound (Synth &amp; Envelopes in 30 Seconds)</h2>
-  <h2 data-fr>1B. Bases du synthé — Sculpter le son et les enveloppes en 30 secondes</h2>
-  <p data-en>Once your loop is playing, use these 4 screens to transform any sound from soft and round to aggressive and alive:</p>
-  <p data-fr>Une fois que ta boucle tourne, utilise ces 4 écrans pour transformer n'importe quel son, du plus rond au plus mordant :</p>
+<section id="quickstart-synth" class="details-only">
+  <h2 data-en>Sound</h2>
+  <h2 data-fr>Son</h2>
 
   <div class="steps">
     <div class="step">
       <div class="step-num">01</div>
       <div>
-        <h3 data-en>Filter: dark &amp; deep vs. bright &amp; acid (<kbd>EDIT</kbd> → <span class="scr">FILTER</span>)</h3>
-        <h3 data-fr>Filtre : sombre &amp; grave ou brillant &amp; acide (<kbd>EDIT</kbd> → <span class="scr">FILTER</span>)</h3>
-        <p data-en>Press <kbd>EDIT</kbd>, turn <span class="knob">SELECT</span> to <span class="scr">FILTER</span>. Turn <span class="knob">KNOB 2</span> (<span class="scr">CUT</span>) left to muffle the sound or right to open it up. Turn <span class="knob">KNOB 4</span> (<span class="scr">RES</span>) up to make the MS-20 filter whistle.</p>
-        <p data-fr>Appuie sur <kbd>EDIT</kbd>, tourne <span class="knob">SELECT</span> sur <span class="scr">FILTER</span>. Tourne <span class="knob">KNOB 2</span> (<span class="scr">CUT</span>) à gauche pour étouffer le son ou à droite pour l'ouvrir. Monte <span class="knob">KNOB 4</span> (<span class="scr">RES</span>) pour faire siffler le filtre MS-20.</p>
+        <h3 data-en>Filter</h3>
+        <h3 data-fr>Filtre</h3>
+        <p><kbd>EDIT</kbd> · <span class="scr">FILTER</span> · <span class="knob">KNOB 2</span> <span class="scr">CUT</span> · <span class="knob">KNOB 4</span> <span class="scr">RES</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">02</div>
       <div>
-        <h3 data-en>Envelope: short punch vs. slow pad (<kbd>ENV</kbd>)</h3>
-        <h3 data-fr>Enveloppe : coup sec ou nappe lente (<kbd>ENV</kbd>)</h3>
-        <p data-en>Press <kbd>ENV</kbd>. <span class="knob">KNOB 1</span> (<span class="scr">ATK</span>) = how fast the note starts. <span class="knob">KNOB 2</span> (<span class="scr">DEC</span>) = how fast it drops. <span class="knob">KNOB 3</span> (<span class="scr">SUS</span>) = level while you hold the key. <span class="knob">KNOB 4</span> (<span class="scr">REL</span>) = how long the sound fades out after you let go.</p>
-        <p data-fr>Appuie sur <kbd>ENV</kbd>. <span class="knob">KNOB 1</span> (<span class="scr">ATK</span>) = vitesse de départ. <span class="knob">KNOB 2</span> (<span class="scr">DEC</span>) = vitesse de descente. <span class="knob">KNOB 3</span> (<span class="scr">SUS</span>) = volume tant que tu tiens la touche. <span class="knob">KNOB 4</span> (<span class="scr">REL</span>) = longueur de queue quand tu lâches.</p>
+        <h3 data-en>Envelope</h3>
+        <h3 data-fr>Enveloppe</h3>
+        <p><kbd>ENV</kbd> · <span class="scr">ATK</span> <span class="scr">DEC</span> <span class="scr">SUS</span> <span class="scr">REL</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">03</div>
       <div>
-        <h3 data-en>Keep heavy bass underneath (<kbd>EDIT</kbd> → <span class="scr">VOWEL</span> → <span class="scr">SUB</span>)</h3>
-        <h3 data-fr>Garder un gros grave propre en dessous (<kbd>EDIT</kbd> → <span class="scr">VOWEL</span> → <span class="scr">SUB</span>)</h3>
-        <p data-en>On <span class="scr">MANNEKEN</span>, turn <span class="knob">SELECT</span> to <span class="scr">VOWEL</span>. <span class="knob">KNOB 1</span> (<span class="scr">VOWEL</span>) makes the synth talk (A·E·I·O·U); <span class="knob">KNOB 2</span> (<span class="scr">SUB</span>) adds a pure clean sub-bass straight to the output.</p>
-        <p data-fr>Sur <span class="scr">MANNEKEN</span>, tourne <span class="knob">SELECT</span> sur <span class="scr">VOWEL</span>. <span class="knob">KNOB 1</span> (<span class="scr">VOWEL</span>) fait parler le synthé (A·E·I·O·U) ; <span class="knob">KNOB 2</span> (<span class="scr">SUB</span>) ajoute un grave pur directement en sortie.</p>
+        <h3 data-en>Sub</h3>
+        <h3 data-fr>Grave</h3>
+        <p><span class="scr">MANNEKEN</span> · <span class="scr">VOWEL</span> · <span class="knob">KNOB 1</span> <span class="scr">VOWEL</span> · <span class="knob">KNOB 2</span> <span class="scr">SUB</span></p>
       </div>
     </div>
 
     <div class="step">
       <div class="step-num">04</div>
       <div>
-        <h3 data-en>Make the sound move by itself (<kbd>LFO</kbd> → <span class="scr">MOD</span>)</h3>
-        <h3 data-fr>Faire bouger le son tout seul (<kbd>LFO</kbd> → <span class="scr">MOD</span>)</h3>
-        <p data-en>Load <span class="scr">PHRASE</span> or <span class="scr">CHAOS BAS</span> and press <kbd>LFO</kbd>. Each of the 4 cables connects a movement (<span class="scr">SRC</span>: <span class="scr">EG</span>, <span class="scr">MG</span>, <span class="scr">HASARD</span>, <span class="scr">CHAOS</span>) to a target (<span class="scr">DEST</span>: <span class="scr">BAS</span>, <span class="scr">HAUT</span>, <span class="scr">VOIX</span>, <span class="scr">PROB</span>). Turn <span class="knob">KNOB 4</span> (<span class="scr">AMT</span>) to dial the amount.</p>
-        <p data-fr>Charge <span class="scr">PHRASE</span> ou <span class="scr">CHAOS BAS</span> et appuie sur <kbd>LFO</kbd>. Chacun des 4 câbles relie une source (<span class="scr">SRC</span> : <span class="scr">EG</span>, <span class="scr">MG</span>, <span class="scr">HASARD</span>, <span class="scr">CHAOS</span>) à une cible (<span class="scr">DEST</span> : <span class="scr">BAS</span>, <span class="scr">HAUT</span>, <span class="scr">VOIX</span>, <span class="scr">PROB</span>). Tourne <span class="knob">KNOB 4</span> (<span class="scr">AMT</span>) pour doser.</p>
+        <h3 data-en>Cables</h3>
+        <h3 data-fr>Câbles</h3>
+        <p><kbd>LFO</kbd> · <span class="scr">SRC</span> → <span class="scr">DEST</span> · <span class="knob">KNOB 4</span> <span class="scr">AMT</span></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 2. EXACT FM-1 LAYOUT -->
-<section id="panel">
-  <h2 data-en>2. Exact FM-1 Panel Layout</h2>
-  <h2 data-fr>2. Plan exact de la façade du FM-1</h2>
-  <p data-en>Every knob, button, and key below is in the exact spot where it sits on your real M-VAVE FM-1.</p>
-  <p data-fr>Chaque molette, bouton et touche ci-dessous est placé exactement au même endroit que sur ton vrai M-VAVE FM-1.</p>
+<section id="panel" class="details-only">
+  <h2 data-en>Panel</h2>
+  <h2 data-fr>Façade</h2>
 
   <figure class="panel-figure">
     <svg id="fm1-svg" viewBox="0 0 1000 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact M-VAVE FM-1 front panel layout"></svg>
-    <figcaption class="panel-caption" data-en>Left: MASTER, SELECT, PRESETS, ALGORITHM, OCT− / OCT+. Center: 240×240 screen. Right: KNOB 1–4 above the 2×6 button grid. Bottom: 27 touch keys (F3–G5).</figcaption>
-    <figcaption class="panel-caption" data-fr>À gauche : MASTER, SELECT, PRESETS, ALGORITHM, OCT− / OCT+. Au centre : écran 240×240. À droite : KNOB 1–4 au-dessus de la grille 2×6 boutons. En bas : 27 touches (Fa3–Sol5).</figcaption>
+    <figcaption class="panel-caption" data-en><span class="knob">ALGORITHM</span> = track. Screen shows <span class="scr">T1</span>…<span class="scr">T6</span>.</figcaption>
+    <figcaption class="panel-caption" data-fr><span class="knob">ALGORITHM</span> = piste. L’écran montre <span class="scr">T1</span>…<span class="scr">T6</span>.</figcaption>
   </figure>
 
-  <h3 id="cheatsheet" data-en>Do this → Get that</h3>
-  <h3 data-fr>Je veux… → Je fais…</h3>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span data-en>What you want</span><span data-fr>Ce que tu veux</span></th>
-          <th><span data-en>Where to press / turn</span><span data-fr>Où appuyer / tourner</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span data-en>Master volume</span><span data-fr>Volume général</span></td>
-          <td><span class="knob">MASTER</span> <span data-en>(top left)</span><span data-fr>(en haut à gauche)</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Switch track (<span class="scr">T1</span>–<span class="scr">T6</span>)</span><span data-fr>Changer de piste (<span class="scr">T1</span>–<span class="scr">T6</span>)</span></td>
-          <td><span class="knob">ALGORITHM</span> <span data-en>(works on any screen)</span><span data-fr>(marche depuis n'importe quel écran)</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Load another sound</span><span data-fr>Charger un autre son</span></td>
-          <td><span class="knob">PRESETS</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Step through pages inside a section</span><span data-fr>Passer d'une page à l'autre dans une section</span></td>
-          <td><span class="knob">SELECT</span> <span data-en>(or press the section button again)</span><span data-fr>(ou rappuyer sur le bouton de la section)</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Adjust the 4 values on screen</span><span data-fr>Régler les 4 valeurs à l'écran</span></td>
-          <td><span class="knob">KNOB 1</span> <span class="knob">KNOB 2</span> <span class="knob">KNOB 3</span> <span class="knob">KNOB 4</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Change tempo (BPM)</span><span data-fr>Changer le tempo (BPM)</span></td>
-          <td><span data-en>Hold</span><span data-fr>Tenir</span> <kbd>GLO</kbd> + <span data-en>turn</span><span data-fr>tourner</span> <span class="knob">SELECT</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Shift keyboard octave</span><span data-fr>Monter / descendre d'une octave</span></td>
-          <td><kbd>OCT−</kbd> / <kbd>OCT+</kbd> <span data-en>(under PRESETS &amp; ALGORITHM)</span><span data-fr>(sous PRESETS et ALGORITHM)</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Open / close Machine Menu (colors, MIDI, USB)</span><span data-fr>Ouvrir / fermer le Menu Machine (couleurs, MIDI, USB)</span></td>
-          <td><span data-en>Hold</span><span data-fr>Tenir</span> <kbd>HOME</kbd> (~0.5 s)</td>
-        </tr>
-        <tr>
-          <td><span data-en>Play / stop pattern</span><span data-fr>Lancer / arrêter la boucle</span></td>
-          <td><kbd>PLAY/STOP</kbd></td>
-        </tr>
-        <tr>
-          <td><span data-en>Record live while playing</span><span data-fr>Enregistrer en direct</span></td>
-          <td><kbd>PLAY/STOP</kbd> + <kbd>REC</kbd>, <span data-en>then play keys</span><span data-fr>puis jouer les touches</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Save song or sound</span><span data-fr>Sauvegarder un morceau ou un son</span></td>
-          <td><kbd>SAVE</kbd> + <span class="knob">SELECT</span></td>
-        </tr>
-        <tr>
-          <td><span data-en>Firmware rescue mode (<span class="scr">UBOOT</span>)</span><span data-fr>Mode secours mise à jour (<span class="scr">UBOOT</span>)</span></td>
-          <td><span data-en>Hold</span><span data-fr>Tenir</span> <kbd>OCT−</kbd> + <kbd>OCT+</kbd> <span data-en>for 5 seconds</span><span data-fr>pendant 5 secondes</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
 </section>
 
 <!-- 3. READING THE SCREEN -->
-<section id="screen">
-  <h2 data-en>3. Reading the Screen</h2>
-  <h2 data-fr>3. Comment lire l'écran</h2>
-  <p data-en>Every BRUSSELS screen has the same 4 bands from top to bottom:</p>
-  <p data-fr>Chaque écran BRUSSELS suit toujours les mêmes 4 bandes de haut en bas :</p>
+<section id="screen" class="details-only">
+  <h2 data-en>Screen</h2>
+  <h2 data-fr>Écran</h2>
+  <p data-en>Top bar: <span class="scr">T1</span> · engine.</p>
+  <p data-fr>Ligne du haut : <span class="scr">T1</span> · moteur.</p>
 
   <div class="cols-2">
     <div>
-      <h3 data-en>1. Top bar</h3>
-      <h3 data-fr>1. Ligne du haut</h3>
-      <p data-en>Pattern number, play/stop icon, <strong>BPM</strong> (<span class="scr">120</span>), track &amp; engine name (<span class="scr">T2 · MANNEKEN</span>), and CPU/battery meter.</p>
-      <p data-fr>Numéro de pattern, lecture/stop, <strong>BPM</strong> (<span class="scr">120</span>), piste et moteur (<span class="scr">T2 · MANNEKEN</span>) et témoin à droite.</p>
+      <h3 data-en>1. Top</h3>
+      <h3 data-fr>1. Haut</h3>
+      <p><span class="scr">T1 · FANFARE</span> · BPM</p>
     </div>
     <div>
-      <h3 data-en>2. Tabs + 4 values</h3>
-      <h3 data-fr>2. Onglets + 4 valeurs</h3>
-      <p data-en>The underlined tab is open. The 4 columns underneath always match <span class="knob">KNOB 1</span> to <span class="knob">KNOB 4</span> from left to right.</p>
-      <p data-fr>L'onglet souligné est actif. Les 4 colonnes dessous correspondent toujours à <span class="knob">KNOB 1</span> → <span class="knob">KNOB 4</span> de gauche à droite.</p>
+      <h3 data-en>2. Tabs</h3>
+      <h3 data-fr>2. Onglets</h3>
+      <p><span class="knob">KNOB 1</span>–<span class="knob">KNOB 4</span></p>
     </div>
     <div>
-      <h3 data-en>3. Live picture</h3>
-      <h3 data-fr>3. Visuel vivant</h3>
-      <p data-en>Engine drawing, filter curve, 4 MS-20 patch cables, ADSR envelope, or step piano roll.</p>
-      <p data-fr>Dessin du moteur, courbe du filtre, les 4 câbles MS-20, enveloppe ADSR ou pas du séquenceur.</p>
+      <h3 data-en>3. Drawing</h3>
+      <h3 data-fr>3. Dessin</h3>
+      <p data-en>Engine, filter, cables, envelope, steps.</p>
+      <p data-fr>Moteur, filtre, câbles, enveloppe, pas.</p>
     </div>
     <div>
-      <h3 data-en>4. Bottom line</h3>
-      <h3 data-fr>4. Ligne tout en bas</h3>
-      <p data-en>Left: current path (e.g. <span class="scr">EDIT · TONE · FILTER</span>). Right: sound name &amp; page number (e.g. <span class="scr">FRITES 3/8</span>).</p>
-      <p data-fr>À gauche : où tu es (<span class="scr">EDIT · TONE · FILTER</span>). À droite : nom du son et page (<span class="scr">FRITES 3/8</span>).</p>
+      <h3 data-en>4. Bottom</h3>
+      <h3 data-fr>4. Bas</h3>
+      <p><span class="scr">EDIT · TONE · FILTER</span> · <span class="scr">FRITES 3/8</span></p>
     </div>
   </div>
 
-  <h3 data-en>The 8 Sound Engines</h3>
-  <h3 data-fr>Les 8 moteurs de son</h3>
+  <h3 data-en>Engines</h3>
+  <h3 data-fr>Moteurs</h3>
   <div class="table-wrap">
     <table class="compact">
       <thead>
@@ -767,8 +1308,8 @@ footer {
         </tr>
       </thead>
       <tbody>
-        <tr><td><span class="scr">MANNEKEN</span></td><td><span data-en>Analog &amp; MS-20 synth (47 sounds, incl. 22 BRUSSELS)</span><span data-fr>Synthé analogique &amp; MS-20 (47 sons dont 22 BRUSSELS)</span></td><td><span data-en>Manneken-Pis + cables</span><span data-fr>Manneken-Pis + câbles</span></td></tr>
-        <tr><td><span class="scr">FANFARE</span></td><td><span data-en>8-piece drum machine (808, 909, NEW BEAT…)</span><span data-fr>Batterie 8 pièces (808, 909, NEW BEAT…)</span></td><td><span data-en>Brussels Fanfare</span><span data-fr>Fanfare bruxelloise</span></td></tr>
+        <tr><td><span class="scr">MANNEKEN</span></td><td><span data-en>Analog &amp; MS-20 synth (56 sounds, incl. 22 BRUSSELS + 9 oriental)</span><span data-fr>Synthé analogique &amp; MS-20 (56 sons dont 22 BRUSSELS + 9 orientaux)</span></td><td><span data-en>Manneken-Pis + cables</span><span data-fr>Manneken-Pis + câbles</span></td></tr>
+        <tr><td><span class="scr">FANFARE</span></td><td><span data-en>8-piece drum machine (808, 909, NEW BEAT, DARBUKA, DABKE…)</span><span data-fr>Batterie 8 pièces (808, 909, NEW BEAT, DARBUKA, DABKE…)</span></td><td><span data-en>Brussels Fanfare</span><span data-fr>Fanfare bruxelloise</span></td></tr>
         <tr><td><span class="scr">THEO PISSBOY</span></td><td><span data-en>Phase Distortion synth (incl. <span class="scr">SOUND OF C</span>)</span><span data-fr>Phase Distortion (dont <span class="scr">SOUND OF C</span>)</span></td><td>Théo</td></tr>
         <tr><td><span class="scr">ATOMIUM</span></td><td><span data-en>6-op FM synth (EPs, bells, basses)</span><span data-fr>Synthé FM 6 opérateurs (pianos, cloches, basses)</span></td><td>Atomium</td></tr>
         <tr><td><span class="scr">SALADE TOUT</span></td><td><span data-en>Birds, calls &amp; organic synth</span><span data-fr>Oiseaux, appels et sons organiques</span></td><td><span data-en>Birds / creatures</span><span data-fr>Oiseaux / créatures</span></td></tr>
@@ -781,9 +1322,9 @@ footer {
 </section>
 
 <!-- 4. EVERY SCREEN -->
-<section id="pages">
-  <h2 data-en>4. Every Screen Explained</h2>
-  <h2 data-fr>4. Chaque écran expliqué</h2>
+<section id="pages" class="details-only">
+  <h2 data-en>Pages</h2>
+  <h2 data-fr>Pages</h2>
 
   <div class="screen-row" id="pg-home">
     <figure class="screen-fig">
@@ -791,11 +1332,9 @@ footer {
       <figcaption>HOME · ECO</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">HOME</span> — <span data-en>All 6 Tracks at a Glance</span><span data-fr>Tes 6 pistes d'un coup d'œil</span></h3>
+      <h3><span class="scr">HOME</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>HOME</kbd> once.</span><span data-fr>Appuie une fois sur <kbd>HOME</kbd>.</span></div>
-      <p data-en>Shows your active tracks as Brussels characters (fries cone, Manneken-Pis, Atomium, waffle) moving as they play. <span class="knob">KNOB 1</span>–<span class="knob">KNOB 4</span> control the 4 main knobs of the selected track.</p>
-      <p data-fr>Affiche tes pistes actives sous forme de personnages bruxellois (frites, Manneken-Pis, Atomium, gaufre). <span class="knob">KNOB 1</span> à <span class="knob">KNOB 4</span> contrôlent les 4 réglages principaux de la piste active.</p>
-      <div class="note tip"><strong data-en>Try:</strong><strong data-fr>Essaie :</strong> <span data-en>Turn <span class="knob">SELECT</span> to switch between <span class="scr">ECO</span> (all tracks), <span class="scr">BEING</span> (one big track), and <span class="scr">GEN</span> (instant pattern generator).</span><span data-fr>Tourne <span class="knob">SELECT</span> pour passer entre <span class="scr">ECO</span> (toutes les pistes), <span class="scr">BEING</span> (gros plan) et <span class="scr">GEN</span> (générateur de morceau).</span></div>
+      <p><span class="knob">SELECT</span> · <span class="scr">ECO</span> <span class="scr">BEING</span> <span class="scr">GEN</span></p>
     </div>
   </div>
 
@@ -805,7 +1344,7 @@ footer {
       <figcaption>EDIT · SOUND · OSC (FRITES)</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">EDIT · OSC</span> — <span data-en>Raw Oscillators</span><span data-fr>Les oscillateurs</span></h3>
+      <h3><span class="scr">EDIT · OSC</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>EDIT</kbd> (page 1/8 on <span class="scr">MANNEKEN</span>).</span><span data-fr>Appuie sur <kbd>EDIT</kbd> (page 1/8 sur <span class="scr">MANNEKEN</span>).</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">WAVE</span></td><td><span data-en>Wave shape (<span class="scr">SAW3</span>, <span class="scr">TRI</span>, <span class="scr">SINE</span>, <span class="scr">PWM</span>…)</span><span data-fr>Forme d'onde (<span class="scr">SAW3</span>, <span class="scr">TRI</span>, <span class="scr">SINE</span>, <span class="scr">PWM</span>…)</span></td></tr>
@@ -824,7 +1363,7 @@ footer {
       <figcaption>EDIT · TONE · FILTER</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">EDIT · FILTER</span> — <span data-en>MS-20 Filter &amp; <span class="scr">HAUT</span></span><span data-fr>Filtre MS-20 et <span class="scr">HAUT</span></span></h3>
+      <h3><span class="scr">EDIT · FILTER</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>EDIT</kbd>, turn <span class="knob">SELECT</span> to page 3/8.</span><span data-fr>Appuie sur <kbd>EDIT</kbd>, tourne <span class="knob">SELECT</span> jusqu'à la page 3/8.</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">TYPE</span></td><td><span data-en>Filter type (<span class="scr">MS20</span> is the biting BRUSSELS filter)</span><span data-fr>Type de filtre (<span class="scr">MS20</span> est le filtre mordant BRUSSELS)</span></td></tr>
@@ -832,8 +1371,6 @@ footer {
         <tr><td><span class="knob">KNOB 3</span> <span class="scr">HAUT</span></td><td><span data-en>Highpass before MS-20 (<span class="scr">OFF</span> = full bass)</span><span data-fr>Coupe-haut avant le MS-20 (<span class="scr">OFF</span> = tout le grave)</span></td></tr>
         <tr><td><span class="knob">KNOB 4</span> <span class="scr">RES</span></td><td><span data-en>Resonance peak — screams above 60%</span><span data-fr>Résonance — siffle au-dessus de 60 %</span></td></tr>
       </table>
-      <p class="how-open" style="margin:10px 0 0" data-en>Each note of a chord has its own dedicated MS-20 filter.</p>
-      <p class="how-open" style="margin:10px 0 0" data-fr>Chaque note d'un accord dispose de son propre filtre MS-20.</p>
     </div>
   </div>
 
@@ -843,13 +1380,12 @@ footer {
       <figcaption>EDIT · TONE · VOWEL &amp; SUB (SOUS SOL)</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">EDIT · VOWEL</span> — <span data-en>Mouth Filter &amp; Clean <span class="scr">SUB</span></span><span data-fr>Voyelle et <span class="scr">SUB</span> droit</span></h3>
+      <h3><span class="scr">EDIT · VOWEL</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>EDIT</kbd>, turn <span class="knob">SELECT</span> to page 4/8.</span><span data-fr>Appuie sur <kbd>EDIT</kbd>, tourne <span class="knob">SELECT</span> jusqu'à la page 4/8.</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">VOWEL</span></td><td><span data-en>Mouth shape A · E · I · O · U (<span class="scr">0%</span> = off)</span><span data-fr>Bouche A · E · I · O · U (<span class="scr">0%</span> = éteint)</span></td></tr>
         <tr><td><span class="knob">KNOB 2</span> <span class="scr">SUB</span></td><td><span data-en>Pure sine sub added <strong>after</strong> all filters — stays heavy even with high <span class="scr">HAUT</span> or <span class="scr">VOWEL</span></span><span data-fr>Grave pur ajouté <strong>après</strong> les filtres — reste lourd même avec <span class="scr">HAUT</span> ou <span class="scr">VOWEL</span> monté</span></td></tr>
       </table>
-      <div class="note tip"><strong data-en>Try:</strong><strong data-fr>Essaie :</strong> <span data-en>Load <span class="scr">SOUS SOL</span> and sweep <span class="knob">KNOB 2</span> (<span class="scr">SUB</span>) from 0% to 72% while holding a low note.</span><span data-fr>Charge <span class="scr">SOUS SOL</span> et tourne <span class="knob">KNOB 2</span> (<span class="scr">SUB</span>) de 0 % à 72 % sur une note grave.</span></div>
     </div>
   </div>
 
@@ -859,7 +1395,7 @@ footer {
       <figcaption>LFO · MOD · 4 CABLES (PHRASE)</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">LFO · MOD</span> — <span data-en>4 MS-20 Patch Cables</span><span data-fr>Les 4 câbles MS-20</span></h3>
+      <h3><span class="scr">LFO · MOD</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>LFO</kbd> (page 1/6).</span><span data-fr>Appuie sur <kbd>LFO</kbd> (page 1/6).</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">SLOT</span></td><td><span data-en>Pick cable <span class="scr">1/4</span> to <span class="scr">4/4</span></span><span data-fr>Choisit le câble <span class="scr">1/4</span> à <span class="scr">4/4</span></span></td></tr>
@@ -876,7 +1412,7 @@ footer {
       <figcaption>ENV · ADSR</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">ENV</span> — <span data-en>Note Shape (ADSR)</span><span data-fr>Forme de la note (ADSR)</span></h3>
+      <h3><span class="scr">ENV</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>ENV</kbd>.</span><span data-fr>Appuie sur <kbd>ENV</kbd>.</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">ATK</span></td><td><span data-en>Start speed (1 ms = snappy, high = slow fade-in)</span><span data-fr>Vitesse de départ (1 ms = sec, élevé = fondu lent)</span></td></tr>
@@ -893,7 +1429,7 @@ footer {
       <figcaption>SEQ · BAR · STEP</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">SEQ</span> — <span data-en>Step Sequencer</span><span data-fr>Séquenceur pas à pas</span></h3>
+      <h3><span class="scr">SEQ</span></h3>
       <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Press <kbd>SEQ</kbd>, turn <span class="knob">SELECT</span> to <span class="scr">STEP</span>.</span><span data-fr>Appuie sur <kbd>SEQ</kbd>, tourne <span class="knob">SELECT</span> vers <span class="scr">STEP</span>.</span></div>
       <table class="compact">
         <tr><td><span class="knob">KNOB 1</span> <span class="scr">STEP</span></td><td><span data-en>Pick step <span class="scr">1/16</span> to <span class="scr">16/16</span></span><span data-fr>Choisit le pas <span class="scr">1/16</span> à <span class="scr">16/16</span></span></td></tr>
@@ -901,8 +1437,8 @@ footer {
         <tr><td><span class="knob">KNOB 3</span> <span class="scr">TIME</span></td><td><span data-en>Note length, tie, or rest</span><span data-fr>Longueur, liaison ou silence</span></td></tr>
         <tr><td><span class="knob">KNOB 4</span> <span class="scr">FLAG</span></td><td><span data-en>Accent, slide, or trigger rule</span><span data-fr>Accent, glissando ou règle</span></td></tr>
       </table>
-      <p class="how-open" style="margin:10px 0 0" data-en>Fastest way: press <kbd>PLAY/STOP</kbd> + <kbd>REC</kbd> and play the keys live.</p>
-      <p class="how-open" style="margin:10px 0 0" data-fr>Le plus simple : <kbd>PLAY/STOP</kbd> + <kbd>REC</kbd>, puis joue directement sur les touches.</p>
+      <p class="how-open" style="margin:10px 0 0" data-en>Press <kbd>REC</kbd>, then play the keys. Press <kbd>REC</kbd> again to stop recording.</p>
+      <p class="how-open" style="margin:10px 0 0" data-fr>Appuie sur <kbd>REC</kbd>, puis joue les touches. Rappuie sur <kbd>REC</kbd> pour arrêter d’enregistrer.</p>
     </div>
   </div>
 
@@ -912,16 +1448,15 @@ footer {
       <figcaption>EDIT · KIT (NEW BEAT)</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">FANFARE</span> — <span data-en>Drum Kits (808, 909, NEW BEAT)</span><span data-fr>Batteries (808, 909, NEW BEAT)</span></h3>
-      <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Pick <span class="scr">T1</span> with <span class="knob">ALGORITHM</span>, turn <span class="knob">PRESETS</span>.</span><span data-fr>Choisis <span class="scr">T1</span> avec <span class="knob">ALGORITHM</span>, tourne <span class="knob">PRESETS</span>.</span></div>
+      <h3><span class="scr">FANFARE</span></h3>
+      <div class="how-open"><strong data-en>Open:</strong><strong data-fr>Ouvrir :</strong> <span data-en>Pick <span class="scr">T1</span> with <span class="knob">ALGORITHM</span>, turn <span class="knob">PRESETS</span>. Latest kits: <span class="scr">DARBUKA</span>, <span class="scr">DABKE</span>.</span><span data-fr>Choisis <span class="scr">T1</span> avec <span class="knob">ALGORITHM</span>, tourne <span class="knob">PRESETS</span>. Derniers kits : <span class="scr">DARBUKA</span>, <span class="scr">DABKE</span>.</span></div>
       <table class="compact">
         <tr><td><strong>C4</strong> (B)</td><td><span data-en>Kick</span><span data-fr>Grosse caisse</span></td><td><strong>F4</strong> (,)</td><td>Tom</td></tr>
         <tr><td><strong>C♯4</strong> (H)</td><td>Rim</td><td><strong>F♯4</strong> (L)</td><td><span data-en>Closed Hi-hat</span><span data-fr>Charleston fermé</span></td></tr>
         <tr><td><strong>D4</strong> (N)</td><td><span data-en>Snare</span><span data-fr>Caisse claire</span></td><td><strong>A♯4</strong> (')</td><td><span data-en>Open Hi-hat</span><span data-fr>Charleston ouvert</span></td></tr>
         <tr><td><strong>D♯4</strong> (J)</td><td>Clap</td><td><strong>C♯5</strong> (E)</td><td><span data-en>Bell / Cowbell</span><span data-fr>Cloche / Cowbell</span></td></tr>
       </table>
-      <p class="how-open" style="margin:10px 0 0" data-en>One octave higher (<kbd>OCT+</kbd>), holding any drum key plays automatic rolls.</p>
-      <p class="how-open" style="margin:10px 0 0" data-fr>Une octave plus haut (<kbd>OCT+</kbd>), tenir une touche fait des roulements automatiques.</p>
+      <p class="how-open" style="margin:10px 0 0"><kbd>OCT+</kbd> · <span data-en>hold a key: roll</span><span data-fr>tiens une touche : roulement</span></p>
     </div>
   </div>
 
@@ -931,27 +1466,25 @@ footer {
       <figcaption>HOLD HOME · MACHINE MENU</figcaption>
     </figure>
     <div class="screen-body">
-      <h3><span class="scr">MENU</span> — <span data-en>Colors, MIDI &amp; USB</span><span data-fr>Couleurs, MIDI et USB</span></h3>
+      <h3><span class="scr">MENU</span></h3>
       <div class="how-open"><strong data-en>Open / close:</strong><strong data-fr>Ouvrir / fermer :</strong> <span data-en>Hold <kbd>HOME</kbd> for half a second.</span><span data-fr>Tiens <kbd>HOME</kbd> une demi-seconde.</span></div>
-      <p data-en>Turn <span class="knob">SELECT</span> for tabs (<span class="scr">SCREEN</span>, <span class="scr">AUDIO</span>, <span class="scr">MIDI</span>, <span class="scr">USB</span>, <span class="scr">SYSTEM</span>). Turn <span class="knob">KNOB 1</span>–<span class="knob">KNOB 4</span> (or <kbd>OCT−</kbd>/<kbd>OCT+</kbd>) to change a value.</p>
-      <p data-fr>Tourne <span class="knob">SELECT</span> pour les onglets (<span class="scr">SCREEN</span>, <span class="scr">AUDIO</span>, <span class="scr">MIDI</span>, <span class="scr">USB</span>, <span class="scr">SYSTEM</span>). Tourne <span class="knob">KNOB 1</span>–<span class="knob">KNOB 4</span> (ou <kbd>OCT−</kbd>/<kbd>OCT+</kbd>) pour régler.</p>
-      <div class="note tip"><strong data-en>4 Palettes:</strong><strong data-fr>4 palettes :</strong> <span class="scr">WHITE</span> <span data-en>(default)</span><span data-fr>(par défaut)</span>, <span class="scr">GAUFRE</span> <span data-en>(warm cream)</span><span data-fr>(crème)</span>, <span class="scr">NIGHT</span> <span data-en>(dark club)</span><span data-fr>(sombre club)</span>, <span class="scr">JIANT</span>.</div>
+      <p><span class="knob">SELECT</span> · <span class="scr">SCREEN</span> <span class="scr">AUDIO</span> <span class="scr">MIDI</span> <span class="scr">USB</span> <span class="scr">SYSTEM</span></p>
     </div>
   </div>
 </section>
 
 <!-- 5. SOUNDS -->
-<section id="sounds">
-  <h2 data-en>5. All BRUSSELS Sounds</h2>
-  <h2 data-fr>5. Tous les sons BRUSSELS</h2>
-  <p data-en>The 22 original BRUSSELS sounds sit at the end of <span class="scr">MANNEKEN</span> (presets 25–46), plus <span class="scr">SOUND OF C</span> on <span class="scr">THEO PISSBOY</span> and 3 drum kits on <span class="scr">FANFARE</span>.</p>
-  <p data-fr>Les 22 sons originaux BRUSSELS sont à la fin de <span class="scr">MANNEKEN</span> (presets 25–46), plus <span class="scr">SOUND OF C</span> sur <span class="scr">THEO PISSBOY</span> et 3 kits sur <span class="scr">FANFARE</span>.</p>
+<section id="sounds" class="details-only">
+  <h2 data-en>Sounds</h2>
+  <h2 data-fr>Sons</h2>
+  <p><span class="scr">MANNEKEN</span> 25–55 · <span class="scr">FANFARE</span> <span class="scr">DARBUKA</span> <span class="scr">DABKE</span></p>
 
   <div class="filters" role="group">
-    <button type="button" class="chip active" onclick="filterSounds('all', this)"><span data-en>All (26)</span><span data-fr>Tout (26)</span></button>
+    <button type="button" class="chip active" onclick="filterSounds('all', this)"><span data-en>All (37)</span><span data-fr>Tout (37)</span></button>
     <button type="button" class="chip" onclick="filterSounds('mono', this)"><span data-en>Bass / Mono</span><span data-fr>Basses / 1 note</span></button>
     <button type="button" class="chip" onclick="filterSounds('poly', this)"><span data-en>Chords / Pads</span><span data-fr>Accords / Nappes</span></button>
     <button type="button" class="chip" onclick="filterSounds('mod', this)"><span data-en>Cables &amp; Chaos</span><span data-fr>Câbles &amp; Chaos</span></button>
+    <button type="button" class="chip" onclick="filterSounds('orient', this)"><span data-en>Oriental (11)</span><span data-fr>Oriental (11)</span></button>
     <button type="button" class="chip" onclick="filterSounds('kit', this)"><span data-en>Drums</span><span data-fr>Batteries</span></button>
   </div>
 
@@ -988,21 +1521,32 @@ footer {
         <tr data-cat="mono mod"><td><span class="scr">SOUS SOL</span></td><td class="tag">SUB</td><td><span data-en>Clean <span class="scr">SUB</span> (92%) bypasses filters under a singing top.</span><span data-fr><span class="scr">SUB</span> pur (92 %) hors filtres sous un haut qui chante.</span></td></tr>
         <tr data-cat="mono mod"><td><span class="scr">PHRASE</span></td><td class="tag">4 CABLES</td><td><span data-en><span class="scr">EG → BAS</span>, <span class="scr">EG → PROB</span> (attack boosts dice odds), <span class="scr">HASARD → VOIX</span>, <span class="scr">MG → HAUT</span>.</span><span data-fr><span class="scr">EG → BAS</span>, <span class="scr">EG → PROB</span> (l'attaque ouvre le dé), <span class="scr">HASARD → VOIX</span>, <span class="scr">MG → HAUT</span>.</span></td></tr>
         <tr data-cat="poly"><td><span class="scr">SOUND OF C</span></td><td class="tag">PHASE</td><td><span data-en>Belgian New Beat chord on <span class="scr">THEO PISSBOY</span> (last preset).</span><span data-fr>Accord New Beat culte sur <span class="scr">THEO PISSBOY</span> (dernier preset).</span></td></tr>
+        <tr data-cat="poly orient"><td><span class="scr">OUD</span></td><td class="tag">CHORD</td><td><span data-en>Plucked lute, warm wood. Try <span class="scr">HIJAZ</span>.</span><span data-fr>Luth pincé, bois chaud. Essaie <span class="scr">HIJAZ</span>.</span></td></tr>
+        <tr data-cat="poly orient"><td><span class="scr">QANUN</span></td><td class="tag">CHORD</td><td><span data-en>Bright plucked zither with a fast tremolo.</span><span data-fr>Cithare pincée brillante, trémolo rapide.</span></td></tr>
+        <tr data-cat="mono orient"><td><span class="scr">NEY</span></td><td class="tag">MONO</td><td><span data-en>Reed flute: sine plus breath, slow vibrato.</span><span data-fr>Flûte de roseau : sinus et souffle, vibrato lent.</span></td></tr>
+        <tr data-cat="poly orient"><td><span class="scr">SAZ</span></td><td class="tag">CHORD</td><td><span data-en>Long-neck lute, three bright courses.</span><span data-fr>Luth à long manche, trois chœurs clairs.</span></td></tr>
+        <tr data-cat="mono orient"><td><span class="scr">MIZMAR</span></td><td class="tag">MONO</td><td><span data-en>Nasal double-reed, strong vibrato.</span><span data-fr>Anche double nasale, vibrato fort.</span></td></tr>
+        <tr data-cat="poly orient"><td><span class="scr">ORIENT</span></td><td class="tag">PAD</td><td><span data-en>Slow hypnotic pad: chorus, delay, space.</span><span data-fr>Nappe lente envoûtante : chorus, écho, espace.</span></td></tr>
+        <tr data-cat="mono orient"><td><span class="scr">ORIENT LD</span></td><td class="tag">MONO</td><td><span data-en>Arabic-pop lead with expressive vibrato.</span><span data-fr>Lead pop arabe, vibrato expressif.</span></td></tr>
+        <tr data-cat="mono orient"><td><span class="scr">DABKE BASS</span></td><td class="tag">MONO</td><td><span data-en>Round oriental dance bass, short and punchy.</span><span data-fr>Basse ronde de danse orientale, courte et sèche.</span></td></tr>
+        <tr data-cat="mono orient"><td><span class="scr">RABABA</span></td><td class="tag">MONO</td><td><span data-en>Bowed electronic lead. Play low, with glide.</span><span data-fr>Lead d’archet électronique. Joue grave, avec glide.</span></td></tr>
         <tr data-cat="kit"><td><span class="scr">NEW BEAT</span></td><td class="tag">DRUM</td><td><span data-en>Long saturated kick, dry snare, dark hats &amp; cowbell.</span><span data-fr>Grosse caisse longue saturée, caisse claire sèche, hats sombres, cowbell.</span></td></tr>
         <tr data-cat="kit"><td><span class="scr">808 BOOM</span></td><td class="tag">DRUM</td><td><span data-en>Long booming 808 kick and lengthened hi-hat.</span><span data-fr>Grosse caisse 808 longue et charleston net.</span></td></tr>
         <tr data-cat="kit"><td><span class="scr">909 CLUB</span></td><td class="tag">DRUM</td><td><span data-en>Punchy 909 club drum kit.</span><span data-fr>Kit 909 club percutant.</span></td></tr>
+        <tr data-cat="kit orient"><td><span class="scr">DARBUKA</span></td><td class="tag">DRUM</td><td><span data-en>Hand kit: doum, tak, sagat, riq, zil. Same keys as the other kits.</span><span data-fr>Kit à main : doum, tak, sagat, riq, zil. Mêmes touches que les autres kits.</span></td></tr>
+        <tr data-cat="kit orient"><td><span class="scr">DABKE</span></td><td class="tag">DRUM</td><td><span data-en>Oriental-pop kit with a big clap.</span><span data-fr>Kit pop oriental, gros clap.</span></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
 <!-- 6. LIMITS -->
-<section id="limits">
-  <h2 data-en>6. Good to Know</h2>
-  <h2 data-fr>6. Bon à savoir</h2>
+<section id="limits" class="details-only">
+  <h2 data-en>Notes</h2>
+  <h2 data-fr>Notes</h2>
   <ul>
-    <li data-en><strong>6 tracks at once</strong> (<span class="scr">T1</span>–<span class="scr">T6</span>). Only one <span class="scr">FANFARE</span> drum kit per section.</li>
-    <li data-fr><strong>6 pistes simultanées</strong> (<span class="scr">T1</span>–<span class="scr">T6</span>). Un seul kit batterie <span class="scr">FANFARE</span> par section.</li>
+    <li data-en><strong>6 tracks</strong> (<span class="scr">T1</span>–<span class="scr">T6</span>). <span class="scr">T1</span> is track 1. Only one <span class="scr">FANFARE</span> drum kit per section.</li>
+    <li data-fr><strong>6 pistes</strong> (<span class="scr">T1</span>–<span class="scr">T6</span>). <span class="scr">T1</span> = piste 1. Un seul kit batterie <span class="scr">FANFARE</span> par section.</li>
     <li data-en><strong>Up to 8 voices</strong> on <span class="scr">MANNEKEN</span> — each voice has its own MS-20 filter.</li>
     <li data-fr><strong>Jusqu'à 8 voix</strong> sur <span class="scr">MANNEKEN</span> — chaque voix a son propre filtre MS-20.</li>
     <li data-en><strong>4 patch cables</strong> per track (<span class="scr">SLOT 1/4</span>–<span class="scr">4/4</span>).</li>
@@ -1015,26 +1559,23 @@ footer {
 </section>
 
 <!-- 7. INSTALL & RESCUE -->
-<section id="install">
-  <h2 data-en>7. Install &amp; Rescue (<span class="scr">UBOOT</span>)</h2>
-  <h2 data-fr>7. Installer &amp; Secours (<span class="scr">UBOOT</span>)</h2>
+<section id="install" class="details-only">
+  <h2 data-en>Install</h2>
+  <h2 data-fr>Installer</h2>
   <ol>
-    <li data-en>Close any DAW (Ableton, Logic…) holding the USB MIDI port.</li>
-    <li data-fr>Ferme tout DAW (Ableton, Logic…) qui pourrait occuper le port USB MIDI.</li>
-    <li data-en>Open the installer in <strong>Chrome, Brave, or Edge</strong>: <a href="/webapp/installer/">brussels.piknikelektronik.com/webapp/installer/</a>.</li>
-    <li data-fr>Ouvre l'installeur dans <strong>Chrome, Brave ou Edge</strong> : <a href="/webapp/installer/">brussels.piknikelektronik.com/webapp/installer/</a>.</li>
-    <li data-en>Plug in the powered-on FM-1 with a <strong>data USB cable</strong>, click <strong>Install</strong>, and wait until it reboots.</li>
-    <li data-fr>Branche le FM-1 allumé avec un <strong>câble USB data</strong>, clique sur <strong>Install</strong> et attends le redémarrage complet.</li>
+    <li data-en>Close the DAW.</li>
+    <li data-fr>Ferme le DAW.</li>
+    <li>Chrome / Brave / Edge · <a href="/webapp/installer/">installer</a></li>
+    <li data-en>FM-1 on · USB data · Install</li>
+    <li data-fr>FM-1 allumé · USB data · Install</li>
   </ol>
   <div class="note warn">
-    <p style="margin:0" data-en><strong>Rescue mode (<span class="scr">UBOOT</span>):</strong> hold <kbd>OCT−</kbd> + <kbd>OCT+</kbd> for <strong>5 seconds</strong> (countdown starts at 2 s; release early to cancel). When <span class="scr">UBOOT</span> appears, tick <em>Resume an interrupted update</em> in the installer — or flash stock <code>FM-1.fwsc</code> to restore factory firmware.</p>
-    <p style="margin:0" data-fr><strong>Mode secours (<span class="scr">UBOOT</span>) :</strong> tiens <kbd>OCT−</kbd> + <kbd>OCT+</kbd> pendant <strong>5 secondes</strong> (compte à rebours à 2 s ; lâcher annule). Quand <span class="scr">UBOOT</span> s'affiche, coche <em>Resume an interrupted update</em> dans l'installeur — ou recharge <code>FM-1.fwsc</code> pour revenir d'usine.</p>
+    <p style="margin:0"><span class="scr">UBOOT</span> · <kbd>OCT−</kbd> + <kbd>OCT+</kbd> · 5 s</p>
   </div>
 </section>
 
 <footer>
-  <span data-en>BRUSSELS 0.9.3 · Built on JIANT / Felucca · All screen captures taken directly from live firmware.</span>
-  <span data-fr>BRUSSELS 0.9.3 · Basé sur JIANT / Felucca · Toutes les captures proviennent directement du firmware.</span>
+  <span>BRUSSELS 0.9.3</span>
 </footer>
 
 </main>
@@ -1150,15 +1691,40 @@ function setLang(lang) {
   try { localStorage.setItem("brussels_manual_lang", lang); } catch (e) {}
 }
 
+function setMode(mode) {
+  const next = mode === "details" ? "details" : "start";
+  document.documentElement.setAttribute("data-mode", next);
+  const startBtn = document.getElementById("btn-start");
+  const detailsBtn = document.getElementById("btn-details");
+  startBtn.classList.toggle("active", next === "start");
+  detailsBtn.classList.toggle("active", next === "details");
+  startBtn.setAttribute("aria-selected", next === "start" ? "true" : "false");
+  detailsBtn.setAttribute("aria-selected", next === "details" ? "true" : "false");
+  try { localStorage.setItem("brussels_manual_mode", next); } catch (e) {}
+}
+
+function modeFromHash() {
+  const id = (location.hash || "").replace("#", "");
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.classList.contains("details-only") || el.closest(".details-only")) setMode("details");
+  else if (el.classList.contains("start-only") || el.closest(".start-only")) setMode("start");
+}
+
 (function initPrefs() {
-  let theme = "light", lang = "en";
+  let theme = "light", lang = "en", mode = "start";
   try {
     theme = localStorage.getItem("brussels_manual_theme") || "light";
     lang = localStorage.getItem("brussels_manual_lang") || "en";
+    mode = localStorage.getItem("brussels_manual_mode") || "start";
   } catch (e) {}
   setTheme(theme === "dark" ? "dark" : "light");
   setLang(lang === "fr" ? "fr" : "en");
+  setMode(mode === "details" ? "details" : "start");
+  modeFromHash();
 })();
+window.addEventListener("hashchange", modeFromHash);
 
 function filterSounds(cat, btn) {
   document.querySelectorAll(".filters .chip").forEach((c) => c.classList.remove("active"));
