@@ -1,0 +1,14 @@
+build/
+*.o
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.cursor/
+.vercel/
+.env
+.env.*
+*_CURSOR.md
+out.wav
+.vercel
